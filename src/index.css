@@ -82,6 +82,15 @@ body::after {
   margin-left: 2px;
 }
 
+/* Background neuron twinkle (NeuralGraph) */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.12; }
+  50%      { opacity: 0.55; }
+}
+.neuron-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
 /* Glitch hover animation */
 @keyframes glitch {
   0%   { transform: translate(0); clip-path: none; }

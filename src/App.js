@@ -1,47 +1,24 @@
-import React from 'react';
-import MatrixRain from './components/MatrixRain';
+import React, { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import TerminalCursor from './components/TerminalCursor';
-import TerminalNav from './components/TerminalNav';
-import TerminalHero from './components/TerminalHero';
-import TerminalSkills from './components/TerminalSkills';
-import TerminalProjects from './components/TerminalProjects';
-import TerminalContact from './components/TerminalContact';
+import SpaceScene from './components/SpaceScene';
+import FullscreenTerminal from './components/FullscreenTerminal';
 
 function App() {
-  return (
-    <div style={{ background: '#0A0A0A', minHeight: '100vh', position: 'relative' }}>
-      {/* Subtle matrix rain background */}
-      <MatrixRain />
+  const [terminalOpen, setTerminalOpen] = useState(false);
 
+  return (
+    <div style={{ background: '#05060a', minHeight: '100vh', position: 'relative' }}>
       {/* Custom terminal cursor */}
       <TerminalCursor />
 
-      {/* Sticky navigation */}
-      <TerminalNav />
+      {/* The whole site: a holographic 3D space with orbiting section "planets" */}
+      <SpaceScene onOpenTerminal={() => setTerminalOpen(true)} />
 
-      {/* Page sections */}
-      <main style={{ position: 'relative', zIndex: 1 }}>
-        <TerminalHero />
-
-        {/* Section divider */}
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ borderTop: '1px solid rgba(0,255,65,0.08)' }} />
-        </div>
-
-        <TerminalSkills />
-
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ borderTop: '1px solid rgba(0,255,65,0.08)' }} />
-        </div>
-
-        <TerminalProjects />
-
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ borderTop: '1px solid rgba(0,255,65,0.08)' }} />
-        </div>
-
-        <TerminalContact />
-      </main>
+      {/* Dedicated, distraction-free fullscreen terminal (reached via the ~/terminal planet) */}
+      <AnimatePresence>
+        {terminalOpen && <FullscreenTerminal onClose={() => setTerminalOpen(false)} />}
+      </AnimatePresence>
     </div>
   );
 }

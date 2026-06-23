@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import Shell from './Shell';
 
 const PROMPT = 'prathamesh@dev:~$';
 
@@ -19,7 +20,7 @@ const LINES = [
   { text: '[ OPEN TO OPPORTUNITIES ] — Full-time AI/ML Engineering roles', type: 'status', pause: 80 },
 ];
 
-const TerminalHero = () => {
+const TerminalHero = ({ onOpenTerminal }) => {
   const [revealed, setRevealed] = useState([]);
   const [typing, setTyping] = useState('');
   const [done, setDone] = useState(false);
@@ -70,12 +71,14 @@ const TerminalHero = () => {
     };
   }, []);
 
-  // Auto-scroll terminal body
+  // Auto-scroll terminal body during the boot sequence
   useEffect(() => {
-    if (bodyRef.current) {
-      bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
-    }
+    if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
   }, [revealed, typing]);
+
+  const handleAction = (action) => {
+    if (action.type === 'open') onOpenTerminal?.();
+  };
 
   const renderLine = (line, i) => {
     if (line.type === 'blank') return <div key={i} style={{ height: '6px' }} />;
@@ -111,15 +114,7 @@ const TerminalHero = () => {
 
     if (line.type === 'status') {
       return (
-        <div
-          key={i}
-          style={{
-            color: '#00FFFF',
-            fontWeight: 600,
-            marginBottom: '2px',
-            letterSpacing: '0.02em',
-          }}
-        >
+        <div key={i} style={{ color: '#00FFFF', fontWeight: 600, marginBottom: '2px', letterSpacing: '0.02em' }}>
           {line.text}
         </div>
       );
@@ -148,25 +143,16 @@ const TerminalHero = () => {
       );
     }
 
-    return (
-      <div key={i} style={{ color: '#888888', marginBottom: '2px' }}>
-        {line.text}
-      </div>
-    );
+    return <div key={i} style={{ color: '#888888', marginBottom: '2px' }}>{line.text}</div>;
   };
 
-  // Render the currently-typing command line
   const renderTyping = () => {
     if (!typing) return null;
     const promptEnd = typing.indexOf('$') + 1;
     return (
       <div>
-        <span style={{ color: '#4D4D4D' }}>
-          {typing.slice(0, promptEnd)}
-        </span>
-        <span style={{ color: '#00FF41' }}>
-          {typing.slice(promptEnd)}
-        </span>
+        <span style={{ color: '#4D4D4D' }}>{typing.slice(0, promptEnd)}</span>
+        <span style={{ color: '#00FF41' }}>{typing.slice(promptEnd)}</span>
         <span className="cursor-blink" />
       </div>
     );
@@ -199,8 +185,7 @@ const TerminalHero = () => {
             border: '1px solid #1A2A1A',
             borderRadius: '8px',
             overflow: 'hidden',
-            boxShadow:
-              '0 0 40px rgba(0,255,65,0.08), 0 0 80px rgba(0,255,65,0.04), 0 20px 60px rgba(0,0,0,0.6)',
+            boxShadow: '0 0 40px rgba(0,255,65,0.08), 0 0 80px rgba(0,255,65,0.04), 0 20px 60px rgba(0,0,0,0.6)',
           }}
         >
           {/* Title bar */}
@@ -215,23 +200,32 @@ const TerminalHero = () => {
           >
             <div style={{ display: 'flex', gap: '7px', marginRight: '14px' }}>
               {['#FF5F57', '#FFBD2E', '#28C840'].map((c) => (
-                <div
-                  key={c}
-                  style={{ width: '12px', height: '12px', borderRadius: '50%', background: c, opacity: 0.85 }}
-                />
+                <div key={c} style={{ width: '12px', height: '12px', borderRadius: '50%', background: c, opacity: 0.85 }} />
               ))}
             </div>
-            <span
-              style={{
-                flex: 1,
-                textAlign: 'center',
-                color: '#4D4D4D',
-                fontSize: '12px',
-                letterSpacing: '0.03em',
-              }}
-            >
+            <span style={{ flex: 1, textAlign: 'center', color: '#4D4D4D', fontSize: '12px', letterSpacing: '0.03em' }}>
               bash — prathamesh@dev:~
             </span>
+            {done && (
+              <button
+                onClick={() => onOpenTerminal?.()}
+                style={{
+                  background: 'none',
+                  border: '1px solid rgba(0,255,65,0.3)',
+                  color: '#00CC33',
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: '10px',
+                  padding: '2px 8px',
+                  borderRadius: '2px',
+                  cursor: 'none',
+                  flexShrink: 0,
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = '#00FF41'; e.currentTarget.style.borderColor = '#00FF41'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = '#00CC33'; e.currentTarget.style.borderColor = 'rgba(0,255,65,0.3)'; }}
+              >
+                ⛶ fullscreen
+              </button>
+            )}
           </div>
 
           {/* Body */}
@@ -250,10 +244,11 @@ const TerminalHero = () => {
           >
             {revealed.map((line, i) => renderLine(line, i))}
             {renderTyping()}
+
+            {/* Interactive shell — live once the boot sequence finishes */}
             {done && !typing && (
-              <div style={{ marginTop: '4px' }}>
-                <span style={{ color: '#4D4D4D' }}>{PROMPT}</span>
-                <span className="cursor-blink" />
+              <div style={{ marginTop: '8px' }}>
+                <Shell autoRun={['fastfetch']} onAction={handleAction} />
               </div>
             )}
           </div>
@@ -274,6 +269,15 @@ const TerminalHero = () => {
               onClick: (e) => {
                 e.preventDefault();
                 document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
+              },
+            },
+            {
+              label: '$ ./terminal',
+              href: '#',
+              color: '#00FFFF',
+              onClick: (e) => {
+                e.preventDefault();
+                onOpenTerminal?.();
               },
             },
             {

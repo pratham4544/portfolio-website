@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { label: '~/contact', href: '#contact' },
 ];
 
-const TerminalNav = () => {
+const TerminalNav = ({ onOpenTerminal }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -108,6 +108,35 @@ const TerminalNav = () => {
               {link.label}
             </button>
           ))}
+
+          {/* Launch fullscreen terminal */}
+          <button
+            onClick={() => onOpenTerminal?.()}
+            style={{
+              background: 'rgba(0,255,65,0.06)',
+              border: '1px solid rgba(0,255,65,0.4)',
+              color: '#00FF41',
+              fontFamily: 'inherit',
+              fontSize: '12px',
+              padding: '5px 12px',
+              cursor: 'none',
+              borderRadius: '2px',
+              transition: 'all 0.2s',
+              letterSpacing: '0.02em',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = '#00FF41';
+              e.currentTarget.style.color = '#000';
+              e.currentTarget.style.boxShadow = '0 0 16px rgba(0,255,65,0.4)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(0,255,65,0.06)';
+              e.currentTarget.style.color = '#00FF41';
+              e.currentTarget.style.boxShadow = 'none';
+            }}
+          >
+            ⛶ ./terminal
+          </button>
 
           {/* Mobile Toggle */}
           <button
