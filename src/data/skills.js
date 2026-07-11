@@ -1,121 +1,108 @@
-export const potions = [
+export const skillCategories = [
   {
-    shelf: "AI Transmutation Elixirs",
-    bottles: [
-      { 
-        name: "Large Language Models", 
+    category: "AI & Machine Learning",
+    skills: [
+      {
+        name: "Large Language Models",
         shortName: "LLM",
-        potency: 95,
+        proficiency: 95,
         color: "#8B5CF6",
-        description: "Master-level understanding of GPT, Claude, and Groq architectures",
-        bubbles: 8
+        description: "Master-level understanding of GPT, Claude, and Groq architectures"
       },
-      { 
-        name: "LangChain Binding", 
+      {
+        name: "LangChain",
         shortName: "LangChain",
-        potency: 90,
+        proficiency: 90,
         color: "#10B981",
-        description: "Expert in chaining language model operations",
-        bubbles: 7
+        description: "Expert in chaining language model operations"
       },
-      { 
-        name: "TensorFlow Crystal", 
+      {
+        name: "TensorFlow",
         shortName: "TensorFlow",
-        potency: 85,
+        proficiency: 85,
         color: "#F97316",
-        description: "Deep neural network construction and training",
-        bubbles: 6
+        description: "Deep neural network construction and training"
       },
-      { 
-        name: "Hugging Face Essence", 
+      {
+        name: "Hugging Face",
         shortName: "HF",
-        potency: 90,
+        proficiency: 90,
         color: "#FFD700",
-        description: "Transformer model fine-tuning and deployment",
-        bubbles: 7
+        description: "Transformer model fine-tuning and deployment"
       },
-      { 
-        name: "RAG System Formula", 
+      {
+        name: "RAG Systems",
         shortName: "RAG",
-        potency: 92,
+        proficiency: 92,
         color: "#00D9FF",
-        description: "Retrieval-Augmented Generation architectures",
-        bubbles: 8
-      },
+        description: "Retrieval-Augmented Generation architectures"
+      }
     ]
   },
   {
-    shelf: "Programming Reagents",
-    bottles: [
-      { 
-        name: "Python Elixir", 
+    category: "Programming",
+    skills: [
+      {
+        name: "Python",
         shortName: "Python",
-        potency: 95,
+        proficiency: 95,
         color: "#3B82F6",
-        description: "Supreme mastery of Python for ML and backend",
-        bubbles: 8
+        description: "Supreme mastery of Python for ML and backend"
       },
-      { 
-        name: "JavaScript Potion", 
+      {
+        name: "JavaScript",
         shortName: "JavaScript",
-        potency: 85,
+        proficiency: 85,
         color: "#FACC15",
-        description: "Modern ES6+ and async programming",
-        bubbles: 6
+        description: "Modern ES6+ and async programming"
       },
-      { 
-        name: "FastAPI Catalyst", 
+      {
+        name: "FastAPI",
         shortName: "FastAPI",
-        potency: 90,
+        proficiency: 90,
         color: "#10B981",
-        description: "High-performance API development",
-        bubbles: 7
+        description: "High-performance API development"
       },
-      { 
-        name: "React Essence", 
+      {
+        name: "React",
         shortName: "React",
-        potency: 82,
+        proficiency: 82,
         color: "#00D9FF",
-        description: "Component-based UI construction",
-        bubbles: 6
-      },
+        description: "Component-based UI construction"
+      }
     ]
   },
   {
-    shelf: "DevOps Philosopher's Stones",
-    bottles: [
-      { 
-        name: "Docker Container", 
+    category: "DevOps & Infrastructure",
+    skills: [
+      {
+        name: "Docker",
         shortName: "Docker",
-        potency: 88,
+        proficiency: 88,
         color: "#2496ED",
-        description: "Containerization and orchestration",
-        bubbles: 7
+        description: "Containerization and orchestration"
       },
-      { 
-        name: "AWS Cloud Essence", 
+      {
+        name: "AWS",
         shortName: "AWS",
-        potency: 85,
+        proficiency: 85,
         color: "#FF9900",
-        description: "EC2, S3, Lambda deployment mastery",
-        bubbles: 6
+        description: "EC2, S3, Lambda deployment mastery"
       },
-      { 
-        name: "MongoDB Grimoire", 
+      {
+        name: "MongoDB",
         shortName: "MongoDB",
-        potency: 90,
+        proficiency: 90,
         color: "#47A248",
-        description: "NoSQL database design and optimization",
-        bubbles: 7
+        description: "NoSQL database design and optimization"
       },
-      { 
-        name: "Git Version Control", 
+      {
+        name: "Git",
         shortName: "Git",
-        potency: 92,
+        proficiency: 92,
         color: "#F05032",
-        description: "Source control and collaboration",
-        bubbles: 8
-      },
+        description: "Source control and collaboration"
+      }
     ]
   }
 ];
