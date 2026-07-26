@@ -115,5 +115,44 @@ export const projects = [
     rune: "🎬",
     color: "from-purple-600 to-indigo-600",
     accentColor: "#9333EA"
+  },
+  {
+    id: 10,
+    year: "2026",
+    month: "Ongoing",
+    title: "Vaishali — AI Hiring Platform",
+    description: "An AI-powered hiring platform that screens resumes instantly, conducts automated AI interviews, and shortlists top candidates.",
+    techStack: ["React", "FastAPI", "Python"],
+    github: null,
+    live: "https://screener.prathameshshete.in",
+    rune: "🧑‍💼",
+    color: "from-pink-600 to-rose-600",
+    accentColor: "#EC4899"
+  },
+  {
+    id: 11,
+    year: "2026",
+    month: "Ongoing",
+    title: "Interview Platform",
+    description: "A multi-phase AI interview platform covering voice Q&A, system design, and live coding challenges.",
+    techStack: ["React", "FastAPI", "Docker"],
+    github: null,
+    live: "https://interview.prathameshshete.in",
+    rune: "🗣️",
+    color: "from-sky-600 to-blue-600",
+    accentColor: "#0EA5E9"
+  },
+  {
+    id: 12,
+    year: "2026",
+    month: "Ongoing",
+    title: "Codex",
+    description: "A multi-phase AI interview platform covering voice Q&A, system design, and coding challenges.",
+    techStack: ["React", "FastAPI", "Docker"],
+    github: null,
+    live: "https://codex.prathameshshete.in",
+    rune: "💻",
+    color: "from-lime-600 to-green-600",
+    accentColor: "#84CC16"
   }
 ];
