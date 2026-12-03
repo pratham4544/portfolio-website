@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaMapMarkerAlt,
+  FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaMapMarkerAlt, FaPhone,
   FaYoutube, FaInstagram, FaFacebookF, FaPinterestP,
 } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
@@ -25,6 +25,9 @@ const SOCIAL_ICONS = {
   Instagram: FaInstagram,
   Facebook: FaFacebookF,
   Pinterest: FaPinterestP,
+  Email: FaEnvelope,
+  Call: FaPhone,
+  WhatsApp: FaWhatsapp,
 };
 
 const Contact = () => {

@@ -1,10 +1,11 @@
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ReactMarkdown from 'react-markdown';
 import { FaArrowLeft } from 'react-icons/fa';
 import Seo from '../components/ui/Seo';
 import BlurFade from '../components/ui/BlurFade';
-import { posts } from '../data/blog';
+import { posts as fallbackPosts } from '../data/blog';
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -23,7 +24,38 @@ const markdownComponents = {
 
 const BlogPost = () => {
   const { slug } = useParams();
-  const post = posts.find((p) => p.slug === slug);
+  const navigate = useNavigate();
+  const [post, setPost] = useState(() => (
+    window.__SEO_WORKER__ ? null : fallbackPosts.find((item) => item.slug === slug) || null
+  ));
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/blog/${encodeURIComponent(slug)}`)
+      .then(async (response) => {
+        if (response.status === 404 && window.__SEO_WORKER__) return null;
+        if (!response.ok) throw new Error('Blog API unavailable');
+        return response.json();
+      })
+      .then((record) => {
+        if (record && record.slug !== slug) {
+          navigate(`/blog/${record.slug}`, { replace: true });
+          return;
+        }
+        if (active && record) setPost(record);
+        if (active && record === null) setPost(null);
+      })
+      .catch(() => {
+        if (active) setPost(window.__SEO_WORKER__ ? null : fallbackPosts.find((item) => item.slug === slug) || null);
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [slug, navigate]);
+
+  if (loading && !post) {
+    return <main className="min-h-screen bg-white px-6 pt-32 text-center text-sm text-black/50">Loading post…</main>;
+  }
 
   if (!post) {
     return (
@@ -55,6 +87,8 @@ const BlogPost = () => {
             <FaArrowLeft size={12} /> Back to blog
           </Link>
         </BlurFade>
+
+        {post.featured_image_url && <img src={post.featured_image_url} alt={post.featured_image_alt || post.title} width="1200" height="675" loading="eager" fetchPriority="high" decoding="async" className="mb-8 aspect-video w-full rounded-xl border border-black/10 bg-black/5 object-cover" />}
 
         <BlurFade delay={0.05}>
           <span className="text-xs font-semibold text-black/40">{formatDate(post.date)}</span>

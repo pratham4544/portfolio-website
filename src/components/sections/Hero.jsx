@@ -29,8 +29,13 @@ const Hero = () => {
 
         <BlurFade delay={0.2} className="w-56 shrink-0 sm:w-72">
           <motion.img
-            src="/images/hero.png"
+            src="/images/hero.webp"
             alt={`${profile.name} illustration`}
+            width="720"
+            height="630"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             animate={{ y: [0, -12, 0] }}
             transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
             className="w-full"

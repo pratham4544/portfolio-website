@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "framer-motion": "^12.27.5",
+    "jose": "^6.2.19",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-helmet-async": "^3.0.0",
@@ -17,7 +18,9 @@
     "build": "react-scripts build",
     "eject": "react-scripts eject",
     "deploy": "npm run build && wrangler deploy",
-    "preview": "npm run build && wrangler dev"
+    "preview": "npm run build && wrangler dev --var ENVIRONMENT:development",
+    "db:migrate:local": "wrangler d1 migrations apply portfolio-seo --local",
+    "db:migrate:remote": "wrangler d1 migrations apply portfolio-seo --remote"
   },
   "eslintConfig": {
     "extends": [
@@ -40,6 +43,6 @@
     "autoprefixer": "^10.4.23",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.19",
-    "wrangler": "^4.94.0"
+    "wrangler": "^4.169.1"
   }
 }

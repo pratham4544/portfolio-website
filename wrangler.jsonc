@@ -1,13 +1,50 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "prathamesh-shete-ai-engineer",
+  "main": "worker/index.js",
   "compatibility_date": "2026-05-22",
   "observability": {
     "enabled": true
   },
+  "triggers": {
+    "crons": ["0 20 * * *"]
+  },
+  "browser": {
+    "binding": "BROWSER"
+  },
+  "queues": {
+    "producers": [
+      { "binding": "SEO_AUDIT_QUEUE", "queue": "portfolio-seo-audits" }
+    ],
+    "consumers": [
+      { "queue": "portfolio-seo-audits", "max_batch_size": 1, "max_batch_timeout": 1, "max_retries": 3, "dead_letter_queue": "portfolio-seo-audits-dlq" }
+    ]
+  },
   "assets": {
     "directory": "build",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "SEO_DB",
+      "database_name": "portfolio-seo",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BLOG_MEDIA",
+      "bucket_name": "portfolio-blog-media",
+      "preview_bucket_name": "portfolio-blog-media-preview"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ACCESS_TEAM_DOMAIN": "https://replace-team.cloudflareaccess.com",
+    "ACCESS_AUD": "replace-after-creating-access-application"
   },
   "compatibility_flags": [
     "nodejs_compat"

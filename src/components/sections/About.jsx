@@ -27,7 +27,15 @@ const About = () => {
             whileHover={{ scale: 1.03 }}
             className="overflow-hidden rounded-2xl border-2 border-white bg-white"
           >
-            <img src="/images/about.png" alt={`${profile.name} portrait illustration`} className="w-full" />
+            <img
+              src="/images/about.webp"
+              alt={`${profile.name} portrait illustration`}
+              width="600"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              className="w-full"
+            />
           </motion.div>
         </BlurFade>
 

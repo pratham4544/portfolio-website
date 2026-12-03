@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS site_settings (
+  setting_key TEXT PRIMARY KEY,
+  setting_value TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE seo_pages ADD COLUMN include_in_sitemap INTEGER NOT NULL DEFAULT 1;

@@ -68,3 +68,40 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## SEO manager
+
+The SEO editor is available at `/admin`; the blog editor is at `/admin/blog`; site settings are at `/admin/settings`. Admin pages require an app password and, in production, Cloudflare Access as an additional authentication layer. Blog posts support a featured image (shown on blog cards and article pages) plus images uploaded into Cloudflare R2. Site settings manage Google tag or Tag Manager IDs, Search Console verification, `robots.txt`, and `llms.txt`. The sitemap at `/sitemap.xml` is generated from indexable pages and published posts; each page can be included or excluded in the SEO editor. The Worker also adds BlogPosting structured data. Only published posts appear on the public blog.
+
+SEO audits are available at `/admin/audits`. Manual and daily audits review metadata and use the Cloudflare Browser Run binding to render up to 30 same-domain pages, follow internal links, and inspect headings, image alt attributes, and not-found screens. Findings and audit history are saved in D1; Cloudflare Queues process audits in the background, and a Cron Trigger schedules a run at 2:00 AM India time. Browser usage is subject to Cloudflare Browser Run limits and pricing. These audits do not measure Core Web Vitals or Google rankings and do not report search traffic; Search Console OAuth and LLM recommendations are separate integrations.
+
+This repository is deployed as a Cloudflare Worker with D1 and R2. The earlier architecture proposal's Express, PostgreSQL, Redis, and BullMQ stack is not part of this application; Cloudflare Browser Run and Queues provide the rendered crawler and background execution within the existing deployment.
+
+### Local preview
+
+The SEO API runs in the Cloudflare Worker, so use the preview command rather than `npm start` when working on the admin editor:
+
+```bash
+npm run db:migrate:local
+cp .dev.vars.example .dev.vars # set ADMIN_PASSWORD to a private password first
+npm run preview
+```
+
+Set a private, long password in `.dev.vars` before starting the preview; Wrangler reads it locally, and the file is git-ignored. Open `http://localhost:8787/admin` and sign in with that password. The local preview bypasses Cloudflare Access, but the app password still protects the admin pages and API. `npm start` remains available for frontend-only work.
+
+Wrangler runs Browser Run Quick Actions with a local Chrome instance during local development. Production uses the Cloudflare Browser Run binding.
+
+### Cloudflare setup
+
+1. Authenticate Wrangler with `npx wrangler login`.
+2. Create a D1 database named `portfolio-seo` with `npx wrangler d1 create portfolio-seo`.
+3. Replace the all-zero `database_id` in `wrangler.jsonc` with the ID returned by that command.
+4. Create the image bucket with `npx wrangler r2 bucket create portfolio-blog-media`.
+5. Create the audit queues with `npx wrangler queues create portfolio-seo-audits` and `npx wrangler queues create portfolio-seo-audits-dlq`.
+6. Apply the schema and initial page metadata with `npm run db:migrate:remote`.
+7. In Cloudflare Zero Trust, create a self-hosted Access application covering `/admin*` and `/api/admin*` on the portfolio hostname. Add an allow policy for your account.
+8. Replace `ACCESS_TEAM_DOMAIN` (for example, `https://your-team.cloudflareaccess.com`) and `ACCESS_AUD` in `wrangler.jsonc`. Get the AUD value from the Access application. The Worker validates its signed Access JWT before returning admin data or accepting changes.
+9. Set the app password with `npx wrangler secret put ADMIN_PASSWORD` and enter a long, unique password when prompted.
+10. Deploy with `npm run deploy`.
+
+The Worker fails closed for admin requests until the Access team domain and audience are configured. Public pages remain accessible. Do not set `ENVIRONMENT` to `development` in production.
