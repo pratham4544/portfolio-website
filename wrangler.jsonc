@@ -30,15 +30,8 @@
     {
       "binding": "SEO_DB",
       "database_name": "portfolio-seo",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "531946a3-3948-4e63-aaae-d1e602f7c908",
       "migrations_dir": "migrations"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "BLOG_MEDIA",
-      "bucket_name": "portfolio-blog-media",
-      "preview_bucket_name": "portfolio-blog-media-preview"
     }
   ],
   "vars": {
