@@ -1,7 +1,8 @@
 {
-  "name": "alchemy-portfolio",
+  "name": "alchemist",
   "version": "0.1.0",
   "private": true,
+  "description": "Portfolio and blog for Prathamesh Shete, served by a Cloudflare Worker with an admin CMS and SEO audits",
   "dependencies": {
     "framer-motion": "^12.27.5",
     "jose": "^6.2.19",
@@ -16,7 +17,6 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "eject": "react-scripts eject",
     "deploy": "npm run build && wrangler deploy",
     "preview": "npm run build && wrangler dev --var ENVIRONMENT:development",
     "db:migrate:local": "wrangler d1 migrations apply portfolio-seo --local",

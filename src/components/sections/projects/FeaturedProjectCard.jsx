@@ -1,43 +1,43 @@
-import { motion } from 'framer-motion';
-import { FaExternalLinkAlt } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
+import LiveDomain from '../../ui/LiveDomain';
 
+// Add `image: '/images/projects/<name>.webp'` (1280x800 screenshot) to a project
+// in data/projects.js and the card shows the real product above the text.
 const FeaturedProjectCard = ({ project }) => {
   return (
-    <motion.a
+    <a
       href={project.live}
       target="_blank"
       rel="noopener noreferrer"
-      whileHover={{ y: -8, boxShadow: '0 12px 0 0 rgba(255,255,255,1)' }}
-      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-      className="flex flex-col overflow-hidden rounded-2xl border-2 border-white bg-white text-black"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-chalk/10 bg-night-card transition-colors duration-150 ease-out hover:border-chalk/20 hover:bg-night-raised"
     >
-      <div
-        className="relative flex h-40 items-center justify-center text-6xl"
-        style={{ background: `linear-gradient(135deg, ${project.accentColor}40, ${project.accentColor}10)` }}
-      >
-        {project.rune}
-        <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-black px-2.5 py-1 text-xs font-bold text-white">
-          <span className="h-1.5 w-1.5 rounded-full bg-green-400" /> LIVE
-        </span>
-      </div>
-
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="line-clamp-2 min-h-[3.5rem] text-lg font-black leading-tight">{project.title}</h3>
-        <p className="mt-2 line-clamp-2 min-h-[2.6rem] text-sm text-black/60">{project.description}</p>
-
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {project.techStack.map((tech) => (
-            <span key={tech} className="rounded-full border border-black/20 px-2 py-0.5 text-xs text-black/60">
-              {tech}
-            </span>
-          ))}
+      {project.image && (
+        <div className="border-b border-chalk/10 bg-night-raised">
+          <img
+            src={project.image}
+            alt={`${project.title} screenshot`}
+            width="1280"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/10] w-full object-cover object-top"
+          />
         </div>
+      )}
 
-        <span className="mt-4 flex items-center gap-1.5 text-sm font-bold">
-          Visit site <FaExternalLinkAlt size={11} />
-        </span>
+      <div className="flex flex-1 flex-col p-6">
+        <LiveDomain url={project.live} dark />
+        <h3 className="mt-4 text-xl font-medium leading-tight text-chalk">{project.title}</h3>
+        <p className="mt-2 flex-1 text-sm leading-[1.6] text-chalk-2">{project.description}</p>
+
+        <div className="mt-6 flex items-center justify-between gap-4">
+          <p className="font-mono text-xs text-chalk-3">{project.techStack.join(' · ')}</p>
+          <span className="flex shrink-0 items-center gap-1 text-sm text-chalk transition-transform duration-150 ease-out group-hover:translate-x-0.5">
+            Visit <FiArrowUpRight size={16} strokeWidth={1.5} />
+          </span>
+        </div>
       </div>
-    </motion.a>
+    </a>
   );
 };
 

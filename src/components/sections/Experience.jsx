@@ -1,45 +1,37 @@
-import { motion } from 'framer-motion';
-import { FaBriefcase } from 'react-icons/fa';
 import { experience } from '../../data/experience';
 import BlurFade from '../ui/BlurFade';
+import SectionHeading from '../ui/SectionHeading';
 
+// A dated log, like a notebook: dates in a mono column, roles beside them.
 const Experience = () => {
   return (
-    <section id="experience" className="bg-white py-20 text-black">
-      <div className="mx-auto max-w-4xl px-6">
-        <BlurFade>
-          <h2 className="mb-10 text-2xl font-black sm:text-3xl">
-            My <span className="text-black/30">Experience</span>
-          </h2>
-        </BlurFade>
+    <section id="experience" className="bg-paper py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading title="Experience" />
 
-        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
-          {experience.map((job, i) => (
-            <motion.div
-              key={`${job.company}-${job.start}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              whileHover={{ y: -4, boxShadow: '0 8px 0 0 rgba(0,0,0,1)' }}
-              transition={{ duration: 0.4, delay: (i % 4) * 0.05 }}
-              className="flex h-full flex-col rounded-xl border-2 border-black bg-white p-5"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border-2 border-black">
-                    <FaBriefcase size={14} />
-                  </span>
-                  <div>
-                    <h3 className="font-black">{job.title}</h3>
-                    <p className="text-sm text-black/60">{job.company} · {job.location}</p>
-                  </div>
+        <BlurFade>
+          <ol className="border-t border-ink/10">
+            {experience.map((job) => (
+              <li
+                key={`${job.company}-${job.start}`}
+                className="grid gap-2 border-b border-ink/10 py-6 md:grid-cols-[200px_1fr] md:gap-8"
+              >
+                <p className="font-mono text-xs tabular-nums leading-6 text-ink-3">
+                  {job.start} – {job.end}
+                </p>
+                <div>
+                  <h3 className="text-lg font-medium text-ink">{job.title}</h3>
+                  <p className="mt-1 text-sm text-ink-2">
+                    {job.company} · {job.location}
+                  </p>
+                  {job.description && (
+                    <p className="mt-3 max-w-2xl text-base leading-[1.6] text-ink-2">{job.description}</p>
+                  )}
                 </div>
-                <span className="text-xs font-semibold text-black/50">{job.start} – {job.end}</span>
-              </div>
-              <p className="mt-3 flex-1 text-sm text-black/70">{job.description || '—'}</p>
-            </motion.div>
-          ))}
-        </div>
+              </li>
+            ))}
+          </ol>
+        </BlurFade>
       </div>
     </section>
   );

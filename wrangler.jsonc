@@ -3,6 +3,9 @@
   "name": "prathamesh-shete-ai-engineer",
   "main": "worker/index.js",
   "compatibility_date": "2026-05-22",
+  "routes": [
+    { "pattern": "www.prathameshshete.in", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   },

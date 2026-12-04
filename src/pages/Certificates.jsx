@@ -1,67 +1,60 @@
-import { motion } from 'framer-motion';
-import { FaCertificate, FaFilePdf, FaExternalLinkAlt } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
 import Seo from '../components/ui/Seo';
 import BlurFade from '../components/ui/BlurFade';
+import SectionHeading from '../components/ui/SectionHeading';
 import { certifications } from '../data/certifications';
-
-const isPdf = (url) => url?.toLowerCase().endsWith('.pdf');
 
 const Certificates = () => {
   return (
-    <main className="bg-white pb-20 pt-32 text-black">
+    <main className="bg-paper pb-24 pt-32">
       <Seo
         title="Certificates | Prathamesh Shete"
         description="Certifications and training completed by Prathamesh Shete, AI/ML Engineer — LangChain, data science, and more."
         path="/certificates"
       />
 
-      <div className="mx-auto max-w-4xl px-6">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading as="h1" title="Certificates" intro="Certifications and training completed over the years" />
+
         <BlurFade>
-          <h1 className="mb-3 text-3xl font-black sm:text-4xl">
-            Certificates<span className="text-black/30">.</span>
-          </h1>
-        </BlurFade>
-        <BlurFade delay={0.05}>
-          <p className="mb-10 text-black/60">Verified certifications and training completed over the years.</p>
-        </BlurFade>
-
-        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2">
-          {certifications.map((cert, i) => {
-            const Content = (
-              <motion.div
-                whileHover={cert.fileUrl ? { y: -4, boxShadow: '0 8px 0 0 rgba(0,0,0,1)' } : undefined}
-                className="flex h-full flex-col gap-3 rounded-xl border-2 border-black p-5"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-black text-white">
-                    {cert.fileUrl && isPdf(cert.fileUrl) ? <FaFilePdf size={14} /> : <FaCertificate size={14} />}
-                  </span>
-                  <div className="flex-1">
-                    <h2 className="font-black leading-tight">{cert.title}</h2>
-                    {cert.issuer && <p className="text-sm text-black/60">{cert.issuer}</p>}
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {certifications.map((cert) => {
+              const content = (
+                <div className="flex h-full flex-col gap-4 rounded-xl border border-ink/10 bg-paper-card p-5 transition-colors duration-150 group-hover:border-ink/20 group-hover:bg-paper-raised/60">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h2 className="text-base font-medium leading-snug text-ink">{cert.title}</h2>
+                      {cert.issuer && <p className="mt-1 text-sm text-ink-2">{cert.issuer}</p>}
+                    </div>
+                    {cert.fileUrl && <FiArrowUpRight size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ink-3" />}
                   </div>
-                  {cert.fileUrl && <FaExternalLinkAlt size={12} className="mt-1 shrink-0 text-black/40" />}
+                  {(cert.date || cert.grade) && (
+                    <p className="mt-auto font-mono text-xs tabular-nums text-ink-3">
+                      {[cert.date, cert.grade].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
                 </div>
-                <div className="mt-auto flex flex-wrap gap-2 text-xs font-semibold text-black/50">
-                  {cert.date && <span>{cert.date}</span>}
-                  {cert.grade && <span>&middot; {cert.grade}</span>}
-                </div>
-              </motion.div>
-            );
+              );
 
-            return (
-              <BlurFade key={cert.title} delay={(i % 6) * 0.04} className="h-full">
-                {cert.fileUrl ? (
-                  <a href={cert.fileUrl} target="_blank" rel="noopener noreferrer" className="block h-full">
-                    {Content}
-                  </a>
-                ) : (
-                  Content
-                )}
-              </BlurFade>
-            );
-          })}
-        </div>
+              return (
+                <li key={cert.title}>
+                  {cert.fileUrl ? (
+                    <a
+                      href={cert.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block h-full"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    content
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </BlurFade>
       </div>
     </main>
   );

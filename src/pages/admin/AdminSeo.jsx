@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { FaArrowLeft, FaCheck, FaSearch, FaShareAlt } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import SeoAnalysis from '../components/admin/SeoAnalysis';
+import SeoAnalysis from '../../components/admin/SeoAnalysis';
 
 const EMPTY_FORM = {
   title: '',

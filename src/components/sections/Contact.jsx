@@ -1,34 +1,10 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaMapMarkerAlt, FaPhone,
-  FaYoutube, FaInstagram, FaFacebookF, FaPinterestP,
-} from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
 import BlurFade from '../ui/BlurFade';
 import { contact } from '../../data/contact';
-import { social, youtubeChannelId } from '../../data/social';
+import { CONTACT_ICONS } from '../ui/icons';
 
-const ICONS = {
-  GitHub: FaGithub,
-  LinkedIn: FaLinkedin,
-  Email: FaEnvelope,
-  WhatsApp: FaWhatsapp,
-  Location: FaMapMarkerAlt,
-};
-
-const SOCIAL_ICONS = {
-  LinkedIn: FaLinkedin,
-  GitHub: FaGithub,
-  YouTube: FaYoutube,
-  X: FaXTwitter,
-  Instagram: FaInstagram,
-  Facebook: FaFacebookF,
-  Pinterest: FaPinterestP,
-  Email: FaEnvelope,
-  Call: FaPhone,
-  WhatsApp: FaWhatsapp,
-};
+const fieldClass =
+  'w-full rounded-lg border border-ink/15 bg-paper-card px-4 text-base text-ink outline-none transition-colors duration-150 placeholder:text-ink-3 focus:border-ink/40';
 
 const Contact = () => {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -46,126 +22,74 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="bg-white py-20 text-black">
-      <div className="mx-auto grid max-w-4xl gap-10 px-6 md:grid-cols-2">
-        <div>
-          <BlurFade>
-            <h2 className="text-3xl font-black leading-tight sm:text-4xl">
-              Let's talk for <span className="text-black/30">Something special</span>
-            </h2>
-          </BlurFade>
-          <BlurFade delay={0.1}>
-            <p className="mt-4 max-w-sm text-black/60">
-              Have a project in mind or just want to connect? Send a message and I'll get back to you.
-            </p>
-          </BlurFade>
+    <section id="contact" className="border-t border-ink/10 bg-paper py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:gap-16">
+        <BlurFade>
+          <h2 className="text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+            Building something with LLMs? Let's talk
+          </h2>
+          <p className="mt-4 max-w-md text-base leading-[1.6] text-ink-2">
+            Have a project in mind or just want to connect? Send a message and I'll get back to you.
+          </p>
 
-          <div className="mt-8 flex flex-col gap-3">
-            {contact.map((c, i) => {
-              const Icon = ICONS[c.label];
+          <ul className="mt-8 flex flex-col">
+            {contact.map((c) => {
+              const Icon = CONTACT_ICONS[c.label];
+              const inner = (
+                <>
+                  {Icon && <Icon size={16} strokeWidth={1.5} className="shrink-0 text-ink-3" aria-hidden="true" />}
+                  <span className="truncate">{c.value}</span>
+                </>
+              );
               return (
-                <BlurFade key={c.label} delay={0.15 + i * 0.05}>
+                <li key={c.label}>
                   {c.link ? (
                     <a
                       href={c.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 text-sm font-medium text-black/70 hover:text-black"
+                      className="flex h-10 items-center gap-3 text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
                     >
-                      {Icon && <Icon size={14} />} {c.value}
+                      {inner}
                     </a>
                   ) : (
-                    <span className="flex items-center gap-3 text-sm font-medium text-black/70">
-                      {Icon && <Icon size={14} />} {c.value}
-                    </span>
+                    <span className="flex h-10 items-center gap-3 text-sm text-ink-2">{inner}</span>
                   )}
-                </BlurFade>
+                </li>
               );
             })}
-          </div>
-        </div>
+          </ul>
+        </BlurFade>
 
-        <BlurFade delay={0.1}>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-            <input
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="Your name"
-              required
-              className="rounded-lg border-2 border-black px-4 py-2.5 text-sm outline-none placeholder:text-black/40"
-            />
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="Email"
-              required
-              className="rounded-lg border-2 border-black px-4 py-2.5 text-sm outline-none placeholder:text-black/40"
-            />
-            <textarea
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="How can I help?"
-              required
-              rows={5}
-              className="resize-none rounded-lg border-2 border-black px-4 py-2.5 text-sm outline-none placeholder:text-black/40"
-            />
-            <motion.button
+        <BlurFade delay={0.08}>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-2xl border border-ink/10 bg-paper-card p-6">
+            <label className="flex flex-col gap-2 text-sm text-ink-2">
+              Name
+              <input name="name" value={form.name} onChange={handleChange} required autoComplete="name" className={`${fieldClass} h-11`} />
+            </label>
+            <label className="flex flex-col gap-2 text-sm text-ink-2">
+              Email
+              <input type="email" name="email" value={form.email} onChange={handleChange} required autoComplete="email" className={`${fieldClass} h-11`} />
+            </label>
+            <label className="flex flex-col gap-2 text-sm text-ink-2">
+              Message
+              <textarea
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                placeholder="What are you working on"
+                required
+                rows={5}
+                className={`${fieldClass} resize-none py-3`}
+              />
+            </label>
+            <button
               type="submit"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="mt-1 rounded-full bg-black px-6 py-2.5 text-sm font-bold text-white"
+              className="mt-2 h-11 rounded-lg bg-ink px-5 text-sm font-medium text-paper transition-[background-color,transform] duration-150 ease-out hover:bg-ink/90 active:scale-[0.98]"
             >
-              Get In Touch
-            </motion.button>
+              Send message
+            </button>
           </form>
-        </BlurFade>
-      </div>
-
-      <div className="mx-auto mt-16 max-w-4xl px-6">
-        <BlurFade>
-          <h3 className="mb-2 text-xl font-black">
-            Follow <span className="text-black/30">my work</span>
-          </h3>
-        </BlurFade>
-        <BlurFade delay={0.05}>
-          <p className="mb-6 text-sm text-black/60">Where I post, build, and share in public.</p>
-        </BlurFade>
-
-        <BlurFade delay={0.1}>
-          <div className="mb-8 flex flex-wrap gap-3">
-            {social.map((s) => {
-              const Icon = SOCIAL_ICONS[s.label];
-              return (
-                <a
-                  key={s.label}
-                  href={s.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-black text-black transition-colors hover:bg-black hover:text-white"
-                >
-                  {Icon && <Icon size={16} />}
-                </a>
-              );
-            })}
-          </div>
-        </BlurFade>
-
-        <BlurFade delay={0.15}>
-          <div className="overflow-hidden rounded-xl border-2 border-black">
-            <iframe
-              className="aspect-video w-full"
-              src={`https://www.youtube.com/embed/videoseries?list=UU${youtubeChannelId.slice(2)}`}
-              title="Latest videos from Prathamesh Shete"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
         </BlurFade>
       </div>
     </section>

@@ -1,69 +1,43 @@
-import {
-  FaLinkedin,
-  FaGithub,
-  FaYoutube,
-  FaXTwitter,
-  FaInstagram,
-  FaFacebook,
-  FaPinterest,
-  FaEnvelope,
-  FaPhone,
-  FaWhatsapp,
-} from 'react-icons/fa6';
+import { FiArrowUpRight } from 'react-icons/fi';
 import Seo from '../components/ui/Seo';
 import BlurFade from '../components/ui/BlurFade';
+import SectionHeading from '../components/ui/SectionHeading';
 import { social } from '../data/social';
-
-const ICONS = {
-  LinkedIn: FaLinkedin,
-  GitHub: FaGithub,
-  YouTube: FaYoutube,
-  X: FaXTwitter,
-  Instagram: FaInstagram,
-  Facebook: FaFacebook,
-  Pinterest: FaPinterest,
-  Email: FaEnvelope,
-  Call: FaPhone,
-  WhatsApp: FaWhatsapp,
-};
+import { SOCIAL_ICONS } from '../components/ui/icons';
 
 const Social = () => {
   return (
-    <main className="bg-white pb-20 pt-32 text-black">
+    <main className="bg-paper pb-24 pt-32">
       <Seo
         title="Social | Prathamesh Shete"
         description="Follow Prathamesh Shete on LinkedIn, GitHub, YouTube, X, Instagram, Facebook, and Pinterest."
         path="/social"
       />
 
-      <div className="mx-auto max-w-4xl px-6">
-        <BlurFade>
-          <h1 className="mb-3 text-3xl font-black sm:text-4xl">
-            Social<span className="text-black/30">.</span>
-          </h1>
-        </BlurFade>
-        <BlurFade delay={0.05}>
-          <p className="mb-10 text-black/60">Find me on these platforms.</p>
-        </BlurFade>
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading as="h1" title="Social" intro="Find me on these platforms" />
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {social.map(({ label, link }, i) => {
-            const Icon = ICONS[label];
-            return (
-              <BlurFade key={label} delay={(i % 8) * 0.04}>
-                <a
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex aspect-square flex-col items-center justify-center gap-3 rounded-xl border-2 border-black transition-transform hover:-translate-y-1 hover:shadow-[0_6px_0_0_rgba(0,0,0,1)]"
-                >
-                  <Icon size={32} />
-                  <span className="text-sm font-black">{label}</span>
-                </a>
-              </BlurFade>
-            );
-          })}
-        </div>
+        <BlurFade>
+          <ul className="grid grid-cols-1 gap-x-12 border-t border-ink/10 sm:grid-cols-2">
+            {social.map(({ label, link }) => {
+              const Icon = SOCIAL_ICONS[label];
+              return (
+                <li key={label}>
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-14 items-center gap-3 border-b border-ink/10 text-base text-ink transition-colors duration-150 hover:bg-paper-raised/60"
+                  >
+                    {Icon && <Icon size={16} className="shrink-0 text-ink-3" aria-hidden="true" />}
+                    {label}
+                    <FiArrowUpRight size={16} strokeWidth={1.5} className="ml-auto text-ink-3 transition-colors duration-150 group-hover:text-ink" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </BlurFade>
       </div>
     </main>
   );

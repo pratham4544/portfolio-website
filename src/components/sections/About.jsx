@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import BlurFade from '../ui/BlurFade';
 import { profile } from '../../data/profile';
 
@@ -7,11 +6,12 @@ const EMPHASIZE = [
   'Electrical Engineering', "'Chat with Krishna'", "'Chat with Docs'",
 ];
 
+// Emphasis comes from color, not weight: key terms use the primary text role.
 const emphasize = (text) => {
   const pattern = new RegExp(`(${EMPHASIZE.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
   return text.split(pattern).map((part, i) =>
     EMPHASIZE.includes(part) ? (
-      <strong key={i} className="font-black">{part}</strong>
+      <strong key={i} className="font-medium text-chalk">{part}</strong>
     ) : (
       <span key={i}>{part}</span>
     )
@@ -20,13 +20,10 @@ const emphasize = (text) => {
 
 const About = () => {
   return (
-    <section id="about" className="bg-black py-20 text-white">
-      <div className="mx-auto flex max-w-4xl flex-col gap-10 px-6 md:flex-row md:items-center">
-        <BlurFade className="mx-auto w-48 shrink-0 sm:w-60 md:mx-0">
-          <motion.div
-            whileHover={{ scale: 1.03 }}
-            className="overflow-hidden rounded-2xl border-2 border-white bg-white"
-          >
+    <section id="about" className="bg-night py-24 text-chalk">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-[auto_1fr] md:gap-16">
+        <BlurFade className="mx-auto w-48 sm:w-60 md:mx-0">
+          <div className="overflow-hidden rounded-2xl border border-chalk/10 bg-white">
             <img
               src="/images/about.webp"
               alt={`${profile.name} portrait illustration`}
@@ -36,25 +33,19 @@ const About = () => {
               decoding="async"
               className="w-full"
             />
-          </motion.div>
+          </div>
         </BlurFade>
 
-        <div>
-          <BlurFade>
-            <h2 className="mb-8 text-2xl font-black sm:text-3xl">
-              About <span className="text-white/40">Me</span>
-            </h2>
-          </BlurFade>
-          <div className="flex flex-col gap-4">
+        <BlurFade delay={0.08}>
+          <h2 className="text-3xl font-medium tracking-[-0.02em] sm:text-4xl">About</h2>
+          <div className="mt-8 flex max-w-2xl flex-col gap-5">
             {profile.bio.map((line, i) => (
-              <BlurFade key={i} delay={i * 0.08}>
-                <p className="text-lg leading-relaxed text-white/80 sm:text-xl">
-                  {emphasize(line)}
-                </p>
-              </BlurFade>
+              <p key={i} className="text-lg leading-[1.6] text-chalk-2 sm:text-xl">
+                {emphasize(line)}
+              </p>
             ))}
           </div>
-        </div>
+        </BlurFade>
       </div>
     </section>
   );

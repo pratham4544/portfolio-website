@@ -1,15 +1,15 @@
-import { motion } from 'framer-motion';
-import { FaBrain, FaSearch } from 'react-icons/fa';
+import { FiCpu, FiSearch, FiCode } from 'react-icons/fi';
 import {
   SiPython, SiJavascript, SiFastapi, SiReact, SiDocker,
   SiAmazonwebservices, SiMongodb, SiGit, SiTensorflow, SiHuggingface, SiLangchain,
 } from 'react-icons/si';
 import BlurFade from '../ui/BlurFade';
+import SectionHeading from '../ui/SectionHeading';
 import { skillCategories } from '../../data/skills';
 
 const ICONS = {
-  'Large Language Models': FaBrain,
-  'RAG Systems': FaSearch,
+  'Large Language Models': FiCpu,
+  'RAG Systems': FiSearch,
   LangChain: SiLangchain,
   TensorFlow: SiTensorflow,
   'Hugging Face': SiHuggingface,
@@ -25,41 +25,33 @@ const ICONS = {
 
 const Skills = () => {
   return (
-    <section id="skills" className="bg-white py-20 text-black">
-      <div className="mx-auto max-w-3xl px-6">
-        <BlurFade>
-          <h2 className="mb-10 text-2xl font-black sm:text-3xl">
-            My <span className="text-black/30">Skills</span>
-          </h2>
-        </BlurFade>
+    <section id="skills" className="bg-paper py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading title="Skills" />
 
-        <div className="flex flex-col gap-8">
-          {skillCategories.map((group, gi) => (
-            <div key={group.category}>
-              <BlurFade delay={gi * 0.05}>
-                <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-black/50">
-                  {group.category}
-                </h3>
-              </BlurFade>
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
-                {group.skills.map((skill, si) => {
-                  const Icon = ICONS[skill.name] || FaBrain;
-                  return (
-                    <BlurFade key={skill.name} delay={gi * 0.05 + si * 0.03}>
-                      <motion.div
-                        whileHover={{ scale: 1.06, y: -3 }}
-                        className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border-2 border-black p-3 text-center"
-                      >
-                        <Icon size={22} style={{ color: skill.color }} />
-                        <span className="text-xs font-semibold leading-tight">{skill.shortName}</span>
-                      </motion.div>
-                    </BlurFade>
-                  );
-                })}
+        <BlurFade>
+          <div className="border-t border-ink/10">
+            {skillCategories.map((group) => (
+              <div
+                key={group.category}
+                className="grid gap-4 border-b border-ink/10 py-6 md:grid-cols-[200px_1fr] md:gap-8"
+              >
+                <h3 className="text-sm leading-6 text-ink-3">{group.category}</h3>
+                <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                  {group.skills.map((skill) => {
+                    const Icon = ICONS[skill] || FiCode;
+                    return (
+                      <li key={skill} className="flex items-center gap-2 text-base text-ink">
+                        <Icon size={16} className="shrink-0 text-ink-3" aria-hidden="true" />
+                        {skill}
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </BlurFade>
       </div>
     </section>
   );

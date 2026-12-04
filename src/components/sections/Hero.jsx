@@ -1,34 +1,43 @@
-import { motion } from 'framer-motion';
 import BlurFade from '../ui/BlurFade';
 import { profile } from '../../data/profile';
 
+const scrollTo = (id) => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
 const Hero = () => {
   return (
-    <section id="hero" className="bg-white pb-16 pt-32 text-black">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 px-6 sm:flex-row sm:justify-between">
-        <div>
-          <BlurFade delay={0.05}>
-            <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
-              Hi, I'm <span className="underline decoration-4">{profile.name.split(' ')[0]}</span>
-            </h1>
-          </BlurFade>
-          <BlurFade delay={0.15}>
-            <h2 className="mt-1 text-4xl font-black leading-tight tracking-tight sm:text-5xl">
-              {profile.title}
-            </h2>
-          </BlurFade>
-          <BlurFade delay={0.25}>
-            <p className="mt-5 max-w-md text-black/60">{profile.bio[0]}</p>
-          </BlurFade>
-          <BlurFade delay={0.35}>
-            <p className="mt-4 inline-block rounded-full border-2 border-black px-4 py-1.5 text-sm font-semibold">
-              {profile.status}
-            </p>
-          </BlurFade>
-        </div>
+    <section id="hero" className="flex min-h-[88svh] items-center bg-paper pb-16 pt-28">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 md:grid-cols-[1fr_auto]">
+        <BlurFade>
+          <p className="font-mono text-xs text-ink-3">{profile.name} · Pune, India</p>
+          <h1 className="mt-4 max-w-2xl text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl">
+            AI engineer building LLM and RAG products
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-[1.6] text-ink-2">
+            Recent work includes Vaishali, an AI hiring platform that screens resumes and runs interviews,
+            and a multi-phase interview platform with voice, system design and live coding rounds.
+            Background in Electrical Engineering.
+          </p>
 
-        <BlurFade delay={0.2} className="w-56 shrink-0 sm:w-72">
-          <motion.img
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => scrollTo('#featured-projects')}
+              className="h-12 rounded-lg bg-ink px-5 text-sm font-medium text-paper transition-[background-color,transform] duration-150 ease-out hover:bg-ink/90 active:scale-[0.98]"
+            >
+              See projects
+            </button>
+            <button
+              onClick={() => scrollTo('#contact')}
+              className="h-12 rounded-lg border border-ink/15 bg-paper-card px-5 text-sm font-medium text-ink transition-colors duration-150 ease-out hover:bg-paper-raised"
+            >
+              Get in touch
+            </button>
+          </div>
+
+          <p className="mt-8 text-sm text-ink-3">{profile.status}</p>
+        </BlurFade>
+
+        <BlurFade delay={0.08} className="mx-auto w-64 shrink-0 sm:w-80 md:mx-0">
+          <img
             src="/images/hero.webp"
             alt={`${profile.name} illustration`}
             width="720"
@@ -36,8 +45,6 @@ const Hero = () => {
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            animate={{ y: [0, -12, 0] }}
-            transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
             className="w-full"
           />
         </BlurFade>

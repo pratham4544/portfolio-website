@@ -3,7 +3,7 @@ import { FaArrowLeft, FaCheck, FaImage, FaPlus, FaTrash } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
 import ReactMarkdown from 'react-markdown';
 import { Link } from 'react-router-dom';
-import SeoAnalysis from '../components/admin/SeoAnalysis';
+import SeoAnalysis from '../../components/admin/SeoAnalysis';
 
 const today = () => {
   const now = new Date();

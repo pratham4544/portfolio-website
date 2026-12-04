@@ -1,53 +1,52 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { FaCertificate, FaExternalLinkAlt } from 'react-icons/fa';
+import { FiArrowUpRight, FiArrowRight } from 'react-icons/fi';
 import BlurFade from '../ui/BlurFade';
+import SectionHeading from '../ui/SectionHeading';
 import { certifications } from '../../data/certifications';
 
-const CertCard = ({ cert }) => (
-  <motion.div
-    whileHover={{ y: -3, scale: 1.02 }}
-    transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-    className="flex h-full items-center gap-3 rounded-xl border-2 border-black px-4 py-3"
-  >
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-black text-white">
-      <FaCertificate size={13} />
-    </span>
-    <span className="text-sm font-semibold sm:text-base">{cert.title}</span>
-    {cert.fileUrl && <FaExternalLinkAlt size={11} className="ml-auto shrink-0 text-black/40" />}
-  </motion.div>
+const Row = ({ cert }) => (
+  <span className="flex h-full items-center justify-between gap-4 border-b border-ink/10 py-4">
+    <span className="text-base text-ink">{cert.title}</span>
+    {cert.fileUrl && <FiArrowUpRight size={16} strokeWidth={1.5} className="shrink-0 text-ink-3" />}
+  </span>
 );
 
 const Certifications = () => {
   return (
-    <section id="certifications" className="bg-white py-20 text-black">
-      <div className="mx-auto max-w-4xl px-6">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-3">
-          <BlurFade>
-            <h2 className="text-2xl font-black sm:text-3xl">
-              Certifications <span className="text-black/30">&amp; Courses</span>
-            </h2>
-          </BlurFade>
-          <BlurFade delay={0.05}>
-            <Link to="/certificates" className="text-sm font-semibold underline hover:text-black/70">
-              View all certificates &rarr;
+    <section id="certifications" className="border-t border-ink/10 bg-paper py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading
+          title="Certifications and courses"
+          action={
+            <Link
+              to="/certificates"
+              className="flex items-center gap-1 text-sm text-ink-2 transition-colors duration-150 hover:text-ink"
+            >
+              All certificates <FiArrowRight size={16} strokeWidth={1.5} />
             </Link>
-          </BlurFade>
-        </div>
+          }
+        />
 
-        <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2">
-          {certifications.map((cert, i) => (
-            <BlurFade key={cert.title} delay={(i % 6) * 0.04} className="h-full">
-              {cert.fileUrl ? (
-                <a href={cert.fileUrl} target="_blank" rel="noopener noreferrer" className="block h-full">
-                  <CertCard cert={cert} />
-                </a>
-              ) : (
-                <CertCard cert={cert} />
-              )}
-            </BlurFade>
-          ))}
-        </div>
+        <BlurFade>
+          <ul className="grid grid-cols-1 gap-x-12 border-t border-ink/10 md:grid-cols-2">
+            {certifications.map((cert) => (
+              <li key={cert.title}>
+                {cert.fileUrl ? (
+                  <a
+                    href={cert.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block h-full transition-colors duration-150 hover:bg-paper-raised/60"
+                  >
+                    <Row cert={cert} />
+                  </a>
+                ) : (
+                  <Row cert={cert} />
+                )}
+              </li>
+            ))}
+          </ul>
+        </BlurFade>
       </div>
     </section>
   );

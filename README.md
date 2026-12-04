@@ -1,107 +1,109 @@
-# Getting Started with Create React App
+# Alchemist
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Alchemist is the portfolio and blog of Prathamesh Shete, live at [prathameshshete.in](https://www.prathameshshete.in). The site is a React single-page app, served by one Cloudflare Worker. The Worker also renders SEO metadata on the server, runs a password-protected admin CMS and schedules SEO audits.
 
-## Available Scripts
+## How it fits together
 
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
-## SEO manager
-
-The SEO editor is available at `/admin`; the blog editor is at `/admin/blog`; site settings are at `/admin/settings`. Admin pages require an app password and, in production, Cloudflare Access as an additional authentication layer. Blog posts support a featured image (shown on blog cards and article pages) plus images uploaded into Cloudflare R2. Site settings manage Google tag or Tag Manager IDs, Search Console verification, `robots.txt`, and `llms.txt`. The sitemap at `/sitemap.xml` is generated from indexable pages and published posts; each page can be included or excluded in the SEO editor. The Worker also adds BlogPosting structured data. Only published posts appear on the public blog.
-
-SEO audits are available at `/admin/audits`. Manual and daily audits review metadata and use the Cloudflare Browser Run binding to render up to 30 same-domain pages, follow internal links, and inspect headings, image alt attributes, and not-found screens. Findings and audit history are saved in D1; Cloudflare Queues process audits in the background, and a Cron Trigger schedules a run at 2:00 AM India time. Browser usage is subject to Cloudflare Browser Run limits and pricing. These audits do not measure Core Web Vitals or Google rankings and do not report search traffic; Search Console OAuth and LLM recommendations are separate integrations.
-
-This repository is deployed as a Cloudflare Worker with D1 and R2. The earlier architecture proposal's Express, PostgreSQL, Redis, and BullMQ stack is not part of this application; Cloudflare Browser Run and Queues provide the rendered crawler and background execution within the existing deployment.
-
-### Local preview
-
-The SEO API runs in the Cloudflare Worker, so use the preview command rather than `npm start` when working on the admin editor:
-
-```bash
-npm run db:migrate:local
-cp .dev.vars.example .dev.vars # set ADMIN_PASSWORD to a private password first
-npm run preview
+```
+React app (src/)  ──build──▶  build/  ──served by──▶  Cloudflare Worker (worker/)
+                                                        ├─ D1 database   (pages, blog posts, settings, audits)
+                                                        ├─ Queues        (background SEO audits)
+                                                        ├─ Browser Run   (renders pages for audits)
+                                                        └─ R2, optional  (blog image uploads)
 ```
 
-Set a private, long password in `.dev.vars` before starting the preview; Wrangler reads it locally, and the file is git-ignored. Open `http://localhost:8787/admin` and sign in with that password. The local preview bypasses Cloudflare Access, but the app password still protects the admin pages and API. `npm start` remains available for frontend-only work.
+For every page request, the Worker injects the right title, meta tags and structured data, so search engines see full HTML. It also serves `/sitemap.xml`, `robots.txt`, `llms.txt` and the `/api/*` routes.
 
-Wrangler runs Browser Run Quick Actions with a local Chrome instance during local development. Production uses the Cloudflare Browser Run binding.
+## Project structure
 
-### Cloudflare setup
+```
+src/
+  App.js                  Routes; admin screens are lazy-loaded
+  index.css               Global styles and fonts
+  components/
+    layout/               Navbar, Footer
+    sections/             Homepage sections, from Hero to Follow
+      projects/           Featured and other project cards
+    ui/                   Shared pieces: BlurFade, SectionHeading, LiveDomain, Seo, icons
+    admin/                Admin sign-in gate and SEO analysis panel
+  pages/                  Public pages: Home, BlogList, BlogPost, Certificates, Social, NotFound
+    admin/                Admin pages: SEO, blog, site settings, audits
+  data/                   Portfolio content: profile, experience, projects, skills…
+worker/
+  index.js                Worker entry: request routing, cron trigger, queue consumer
+  admin-api.js            /api/admin/* routes
+  auth.js                 Password sessions, login rate limit, Cloudflare Access check
+  audits.js               SEO audit crawler and scoring
+  blog.js                 Blog post parsing and validation
+  render.js               Server-side meta tags, sitemap, 404
+  settings.js             Page SEO records, site settings, Google tag injection
+  http.js                 Response, escaping and URL helpers
+  config.js               Site constants and defaults
+migrations/               D1 schema, applied in order
+public/                   Static files: images, resume, certificates, robots.txt…
+```
 
-1. Authenticate Wrangler with `npx wrangler login`.
-2. Create a D1 database named `portfolio-seo` with `npx wrangler d1 create portfolio-seo`.
-3. Replace the all-zero `database_id` in `wrangler.jsonc` with the ID returned by that command.
-4. Create the image bucket with `npx wrangler r2 bucket create portfolio-blog-media`.
-5. Create the audit queues with `npx wrangler queues create portfolio-seo-audits` and `npx wrangler queues create portfolio-seo-audits-dlq`.
-6. Apply the schema and initial page metadata with `npm run db:migrate:remote`.
-7. In Cloudflare Zero Trust, create a self-hosted Access application covering `/admin*` and `/api/admin*` on the portfolio hostname. Add an allow policy for your account.
-8. Replace `ACCESS_TEAM_DOMAIN` (for example, `https://your-team.cloudflareaccess.com`) and `ACCESS_AUD` in `wrangler.jsonc`. Get the AUD value from the Access application. The Worker validates its signed Access JWT before returning admin data or accepting changes.
-9. Set the app password with `npx wrangler secret put ADMIN_PASSWORD` and enter a long, unique password when prompted.
-10. Deploy with `npm run deploy`.
+To edit portfolio content, change the files in `src/data/`. To feature a project in the dark "Featured projects" section, set `featured: true` on it in `src/data/projects.js`. If you add an `image` (a 1280×800 screenshot), the card shows it.
 
-The Worker fails closed for admin requests until the Access team domain and audience are configured. Public pages remain accessible. Do not set `ENVIRONMENT` to `development` in production.
+## Run locally
+
+```bash
+npm install
+```
+
+**Frontend only.** This mode has hot reload, but no admin or blog API:
+
+```bash
+npm start            # http://localhost:3000
+```
+
+**Full site, including the Worker, admin and API:**
+
+```bash
+cp .dev.vars.example .dev.vars    # set ADMIN_PASSWORD to a long private password
+npm run db:migrate:local          # once, and after adding migrations
+npm run preview                   # http://localhost:8787, admin at /admin
+```
+
+`npm run preview` builds the React app and serves it through the Worker. The local preview skips Cloudflare Access, but the admin password still applies.
+
+## Deploy
+
+The site deploys to Cloudflare Workers:
+
+```bash
+npm run deploy
+```
+
+### First-time Cloudflare setup
+
+1. Log in with `npx wrangler login`.
+2. Create the database with `npx wrangler d1 create portfolio-seo`, then put the returned ID in `database_id` in `wrangler.jsonc`.
+3. Create the audit queues:
+   ```bash
+   npx wrangler queues create portfolio-seo-audits
+   npx wrangler queues create portfolio-seo-audits-dlq
+   ```
+4. Apply the database schema with `npm run db:migrate:remote`.
+5. Set the admin password with `npx wrangler secret put ADMIN_PASSWORD`.
+6. **Optional: blog image uploads.** Enable R2 in the Cloudflare dashboard and run `npx wrangler r2 bucket create portfolio-blog-media`. Then add the `r2_buckets` binding `BLOG_MEDIA` to `wrangler.jsonc`. Without it, the rest of the site works, and only image uploads are disabled.
+7. **Admin access.** In Cloudflare Zero Trust, create a self-hosted Access application covering `/admin*` and `/api/admin*`, with an allow policy for your account. Then set `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` in `wrangler.jsonc`.
+
+Queues and Browser Run need the Workers Paid plan.
+
+Until step 7 is done, admin requests are refused. Public pages still work. Never set `ENVIRONMENT` to `development` in production, because it turns off the Access check and the canonical-domain redirect.
+
+## Admin
+
+| Path | What it does |
+| --- | --- |
+| `/admin` | Edit the SEO title, description, canonical URL and sitemap inclusion of each page |
+| `/admin/blog` | Write, publish and redirect blog posts, with SEO fields and a featured image |
+| `/admin/settings` | Google tag or Tag Manager ID, Search Console verification, `robots.txt`, `llms.txt` |
+| `/admin/audits` | Run an SEO audit, or review the daily one (2:00 AM India time) |
+
+Audits render up to 30 same-domain pages with Browser Run. They check metadata, headings, image alt text, internal links and not-found pages. They don't measure Core Web Vitals or search rankings.
+
+## Credits
+
+The visual design follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
