@@ -33,9 +33,10 @@ const Home = () => {
   return (
     <main>
       <Seo
-        title={`${profile.name} | AI Engineer in Pune`}
-        description={`${profile.name} — ${profile.title}. ${profile.bio[0]}`}
+        title={`${profile.name} | AI Engineer in Pune, Open to Hire`}
+        description="Experienced AI Engineer in Pune, open to hire. Prathamesh Shete builds production LLM, RAG and AI agent systems with Python, FastAPI and LangChain."
         path="/"
+        image="https://www.prathameshshete.in/images/og/home.png"
       />
       <Hero />
       <About />

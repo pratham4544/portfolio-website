@@ -3,12 +3,12 @@ import { lazy, Suspense, useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import Home from './pages/Home';
-import BlogList from './pages/BlogList';
-import BlogPost from './pages/BlogPost';
-import Certificates from './pages/Certificates';
-import Social from './pages/Social';
-import NotFound from './pages/NotFound';
+const Home = lazy(() => import('./pages/Home'));
+const BlogList = lazy(() => import('./pages/BlogList'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const Certificates = lazy(() => import('./pages/Certificates'));
+const Social = lazy(() => import('./pages/Social'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Admin screens load only when someone opens /admin, so visitors never download them.
 const RequireAdmin = lazy(() => import('./components/admin/RequireAdmin'));

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Clean code software engineering illustration</title>
+  <desc id="desc">A tidy code editor is shown beside tangled legacy code</desc>
+  <rect width="1200" height="675" fill="#f5f5f0"/>
+  <rect x="70" y="75" width="1060" height="525" rx="28" fill="#ffffff" stroke="#111111" stroke-width="10"/>
+  <rect x="70" y="75" width="1060" height="76" rx="28" fill="#111111"/>
+  <circle cx="120" cy="113" r="10" fill="#ffffff"/>
+  <circle cx="155" cy="113" r="10" fill="#ffffff"/>
+  <circle cx="190" cy="113" r="10" fill="#ffffff"/>
+  <rect x="112" y="190" width="480" height="330" rx="18" fill="#edf7ee" stroke="#188038" stroke-width="6"/>
+  <rect x="608" y="190" width="480" height="330" rx="18" fill="#fff0ef" stroke="#111111" stroke-width="6"/>
+  <g font-family="monospace" font-size="25" font-weight="700">
+    <text x="145" y="235" fill="#188038">class PaymentService</text>
+    <text x="145" y="285" fill="#111111">  calculateTotal()</text>
+    <text x="145" y="335" fill="#111111">  applyDiscount()</text>
+    <text x="145" y="385" fill="#111111">  sendReceipt()</text>
+    <text x="145" y="435" fill="#188038">  return result</text>
+  </g>
+  <g fill="none" stroke="#d14d42" stroke-width="8" stroke-linecap="round">
+    <path d="M650 240 C760 180 820 300 930 220 S1040 330 800 360"/>
+    <path d="M650 330 C720 420 820 260 920 430 S1030 370 650 470"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-weight="800">
+    <text x="352" y="565" font-size="30" fill="#188038">READABLE</text>
+    <text x="848" y="565" font-size="30" fill="#b33a31">COMPLICATED</text>
+  </g>
+</svg>

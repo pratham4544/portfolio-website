@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Card } from '@astryxdesign/core/Card';
 import Seo from '../components/ui/Seo';
 import BlurFade from '../components/ui/BlurFade';
 import SectionHeading from '../components/ui/SectionHeading';
+import { posts as fallbackPosts } from '../data/blog';
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -17,7 +20,7 @@ const BlogList = () => {
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error('Blog API unavailable'))))
       .then((records) => { if (active) setPosts(records); })
       .catch(() => {
-        if (active) import('../data/blog').then(({ posts: fallbackPosts }) => setPosts(fallbackPosts));
+        if (active) setPosts(fallbackPosts);
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -26,9 +29,10 @@ const BlogList = () => {
   return (
     <main className="bg-paper pb-24 pt-32">
       <Seo
-        title="Blog | Prathamesh Shete"
-        description="Notes on AI engineering, RAG pipelines, and building production AI systems."
+        title="AI Engineering Blog | Prathamesh Shete, Pune"
+        description="Practical notes from an AI engineer in Pune on LLM apps, RAG pipelines, AI evaluation and building production AI systems."
         path="/blog"
+        image="https://www.prathameshshete.in/images/og/blog.png"
       />
 
       <div className="mx-auto max-w-6xl px-6">
@@ -42,15 +46,19 @@ const BlogList = () => {
             <BlurFade key={post.slug} delay={(i % 6) * 0.04} className="h-full">
                 <Link
                   to={`/blog/${post.slug}`}
-                  className="flex h-full flex-col overflow-hidden rounded-xl border border-ink/10 bg-paper-card transition-colors duration-150 hover:border-ink/20 hover:bg-paper-raised/60"
+                  className="group block h-full text-inherit no-underline"
                 >
-                  {post.featured_image_url && <img src={post.featured_image_url} alt={post.featured_image_alt || post.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-ink/10 bg-paper-raised object-cover" />}
-                  <div className="flex flex-1 flex-col p-5">
-                    <span className="font-mono text-xs tabular-nums text-ink-3">{formatDate(post.date)}</span>
-                    <h2 className="mt-3 line-clamp-2 text-lg font-medium leading-snug text-ink">{post.title}</h2>
-                    <p className="mt-2 line-clamp-3 flex-1 text-sm leading-[1.6] text-ink-2">{post.excerpt}</p>
-                    <p className="mt-4 font-mono text-xs text-ink-3">{post.tags.join(' · ')}</p>
-                  </div>
+                  <Card padding={0} className="flex h-full flex-col overflow-hidden transition-colors duration-150 group-hover:bg-paper-raised/60">
+                    {post.featured_image_url && <img src={post.featured_image_url} alt={post.featured_image_alt || post.title} width="1200" height="675" loading="lazy" decoding="async" className="aspect-video w-full border-b border-ink/10 bg-paper-raised object-cover" />}
+                    <div className="flex flex-1 flex-col p-5">
+                      <span className="font-mono text-xs tabular-nums text-ink-3">{formatDate(post.date)}</span>
+                      <h2 className="mt-3 line-clamp-2 text-lg font-medium leading-snug text-ink">{post.title}</h2>
+                      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-[1.6] text-ink-2">{post.excerpt}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {post.tags.map((tag) => <Badge key={tag} label={tag} variant="neutral" />)}
+                      </div>
+                    </div>
+                  </Card>
                 </Link>
             </BlurFade>
           ))}

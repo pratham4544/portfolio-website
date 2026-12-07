@@ -10,6 +10,8 @@
 
 # production
 /build
+/data
+/public/media/blog
 
 # misc
 .DS_Store

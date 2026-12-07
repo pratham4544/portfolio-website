@@ -2,6 +2,8 @@ import { FiArrowUpRight } from 'react-icons/fi';
 import { education } from '../../data/education';
 import BlurFade from '../ui/BlurFade';
 import SectionHeading from '../ui/SectionHeading';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Heading } from '@astryxdesign/core/Heading';
 
 const Education = () => {
   return (
@@ -21,9 +23,9 @@ const Education = () => {
                 </p>
                 <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
                   <div className="max-w-2xl">
-                    <h3 className="text-lg font-medium text-ink">{edu.degree}</h3>
+                    <Heading level={3} className="text-lg font-medium text-ink">{edu.degree}</Heading>
                     <p className="mt-1 text-sm text-ink-2">{edu.school}</p>
-                    {edu.grade && <p className="mt-2 font-mono text-xs text-ink-3">{edu.grade}</p>}
+                    {edu.grade && <Badge label={edu.grade} variant="neutral" className="mt-2" />}
                   </div>
                   {edu.certificateUrl && (
                     <a

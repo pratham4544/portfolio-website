@@ -3,6 +3,9 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import ReactMarkdown from 'react-markdown';
 import { FiArrowLeft } from 'react-icons/fi';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Button } from '@astryxdesign/core/Button';
+import { Heading } from '@astryxdesign/core/Heading';
 import Seo from '../components/ui/Seo';
 import BlurFade from '../components/ui/BlurFade';
 import { posts as fallbackPosts } from '../data/blog';
@@ -64,7 +67,7 @@ const BlogPost = () => {
           <title>Post not found | Prathamesh Shete</title>
           <meta name="robots" content="noindex" />
         </Helmet>
-        <h1 className="text-3xl font-medium tracking-[-0.02em] text-ink">Post not found</h1>
+        <Heading level={1} className="text-3xl font-medium tracking-[-0.02em] text-ink">Post not found</Heading>
         <p className="text-ink-2">This blog post doesn't exist or may have been moved.</p>
         <Link to="/blog" className="mt-2 flex items-center gap-2 text-sm text-ink-2 transition-colors duration-150 hover:text-ink">
           <FiArrowLeft size={16} strokeWidth={1.5} /> Back to blog
@@ -79,6 +82,7 @@ const BlogPost = () => {
         title={`${post.title} | Prathamesh Shete`}
         description={post.excerpt}
         path={`/blog/${post.slug}`}
+        image={post.featured_image_url || undefined}
       />
 
       <div className="mx-auto max-w-2xl px-6">
@@ -92,8 +96,10 @@ const BlogPost = () => {
 
         <BlurFade delay={0.05}>
           <span className="font-mono text-xs tabular-nums text-ink-3">{formatDate(post.date)}</span>
-          <h1 className="mb-4 mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-4xl">{post.title}</h1>
-          <p className="mb-10 font-mono text-xs text-ink-3">{post.tags.join(' · ')}</p>
+          <Heading level={1} className="mb-4 mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-4xl">{post.title}</Heading>
+          <div className="mb-10 flex flex-wrap gap-2">
+            {post.tags.map((tag) => <Badge key={tag} label={tag} variant="neutral" />)}
+          </div>
         </BlurFade>
 
         <BlurFade delay={0.1}>

@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { Heading } from '@astryxdesign/core/Heading';
 import BlurFade from '../ui/BlurFade';
 import { contact } from '../../data/contact';
 import { CONTACT_ICONS } from '../ui/icons';
@@ -25,11 +28,11 @@ const Contact = () => {
     <section id="contact" className="border-t border-ink/10 bg-paper py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:gap-16">
         <BlurFade>
-          <h2 className="text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
-            Building something with LLMs? Let's talk
-          </h2>
+          <Heading level={2} className="text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
+            Hiring an AI engineer in Pune? Let's talk
+          </Heading>
           <p className="mt-4 max-w-md text-base leading-[1.6] text-ink-2">
-            Have a project in mind or just want to connect? Send a message and I'll get back to you.
+            Looking for an AI/ML engineer for LLM, RAG or AI agent work, or have a project in mind? Send a message and I'll get back to you.
           </p>
 
           <ul className="mt-8 flex flex-col">
@@ -62,34 +65,37 @@ const Contact = () => {
         </BlurFade>
 
         <BlurFade delay={0.08}>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-2xl border border-ink/10 bg-paper-card p-6">
-            <label className="flex flex-col gap-2 text-sm text-ink-2">
-              Name
-              <input name="name" value={form.name} onChange={handleChange} required autoComplete="name" className={`${fieldClass} h-11`} />
-            </label>
-            <label className="flex flex-col gap-2 text-sm text-ink-2">
-              Email
-              <input type="email" name="email" value={form.email} onChange={handleChange} required autoComplete="email" className={`${fieldClass} h-11`} />
-            </label>
-            <label className="flex flex-col gap-2 text-sm text-ink-2">
-              Message
-              <textarea
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                placeholder="What are you working on"
-                required
-                rows={5}
-                className={`${fieldClass} resize-none py-3`}
+          <Card padding={6}>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <label className="flex flex-col gap-2 text-sm text-ink-2">
+                Name
+                <input name="name" value={form.name} onChange={handleChange} required autoComplete="name" className={`${fieldClass} h-11`} />
+              </label>
+              <label className="flex flex-col gap-2 text-sm text-ink-2">
+                Email
+                <input type="email" name="email" value={form.email} onChange={handleChange} required autoComplete="email" className={`${fieldClass} h-11`} />
+              </label>
+              <label className="flex flex-col gap-2 text-sm text-ink-2">
+                Message
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder="What are you working on"
+                  required
+                  rows={5}
+                  className={`${fieldClass} resize-none py-3`}
+                />
+              </label>
+              <Button
+                label="Send message"
+                variant="primary"
+                size="lg"
+                type="submit"
+                className="mt-2 h-11"
               />
-            </label>
-            <button
-              type="submit"
-              className="mt-2 h-11 rounded-lg bg-ink px-5 text-sm font-medium text-paper transition-[background-color,transform] duration-150 ease-out hover:bg-ink/90 active:scale-[0.98]"
-            >
-              Send message
-            </button>
-          </form>
+            </form>
+          </Card>
         </BlurFade>
       </div>
     </section>

@@ -1,32 +1,58 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
+}
+
+:root {
+  --color-accent: #1a1815;
+  --color-on-accent: #f7f5f0;
+  --color-background-body: #f7f5f0;
+  --color-background-surface: #fdfcfa;
+  --color-background-card: #fdfcfa;
+  --color-background-muted: #efece5;
+  --color-background-inverted: #151412;
+  --color-text-primary: #1a1815;
+  --color-text-secondary: #5e5850;
+  --color-text-disabled: #756e63;
+  --color-text-accent: #1a1815;
+  --color-border: #1a18151a;
+  --color-border-emphasized: #1a181533;
+  --color-border-control: #1a181566;
+  --font-family-body: 'Inter', system-ui, sans-serif;
+  --font-family-heading: 'Inter', system-ui, sans-serif;
+  --font-family-code: 'JetBrains Mono', ui-monospace, monospace;
+  --radius-container: 0.75rem;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: #f7f5f0;
-  color: #1a1815;
+  font-family: var(--font-family-body, 'Inter'), system-ui, sans-serif;
+  background: var(--color-background-body, #f7f5f0);
+  color: var(--color-text-primary, #1a1815);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+#root {
+  min-height: 100vh;
+}
+
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: var(--focus-outline-width, 2px) var(--focus-outline-style, solid) var(--focus-outline-color, currentColor);
+  outline-offset: var(--focus-outline-offset, 3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,10 +62,10 @@ body {
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #aaa398; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #aaa398; border-radius: var(--radius-full, 9999px); }
 ::-webkit-scrollbar-thumb:hover { background: #756e63; }
 
 ::selection {
-  background: #1a1815;
-  color: #f7f5f0;
+  background: var(--color-background-inverted, #1a1815);
+  color: var(--color-background-body, #f7f5f0);
 }

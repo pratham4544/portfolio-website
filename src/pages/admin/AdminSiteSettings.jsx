@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { FaArrowLeft, FaCheck } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { Button } from '@astryxdesign/core/Button';
+import { Heading } from '@astryxdesign/core/Heading';
 
 const INITIAL = { google_tag_id: '', google_tag_manager_id: '', google_site_verification: '', robots_txt: '', llms_txt: '' };
 
@@ -14,7 +16,7 @@ export default function AdminSiteSettings() {
 
   useEffect(() => {
     fetch('/api/admin/site-settings').then(async (response) => {
-      if (!response.ok) throw new Error(response.status === 401 ? 'Sign in through Cloudflare Access, then reload this page.' : 'Could not load site settings. Check the D1 migration.');
+      if (!response.ok) throw new Error(response.status === 401 ? 'Your admin session has expired. Sign in again to continue.' : 'Could not load site settings. Check the database migration.');
       return response.json();
     }).then(setForm).catch((loadError) => setError(loadError.message)).finally(() => setLoading(false));
   }, []);
@@ -41,13 +43,13 @@ export default function AdminSiteSettings() {
   const fieldClass = 'w-full rounded-lg border border-black/20 px-3 py-2.5 text-sm outline-none focus:border-black';
   return <>
     <Helmet><title>Site Settings | Prathamesh Shete</title><meta name="robots" content="noindex, nofollow" /></Helmet>
-    <main className="min-h-screen bg-[#f5f5f4] pb-16 pt-28 text-black">
+    <main className="min-h-screen bg-paper pb-16 pt-28 text-black">
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="mb-8">
           <Link to="/admin" className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-black/55 hover:text-black"><FaArrowLeft size={11} /> SEO Manager</Link>
-          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Site settings<span className="text-black/30">.</span></h1>
+          <Heading level={1} className="text-3xl font-black tracking-tight sm:text-4xl">Site settings<span className="text-black/30">.</span></Heading>
           <p className="mt-2 text-sm text-black/55">Google measurement, crawler access, and sitemap behavior.</p>
-          <div className="mt-4 flex flex-wrap gap-2"><Link to="/admin/blog" className="rounded-full border border-black/20 bg-white px-4 py-2 text-sm font-bold">Manage blog</Link><a href="/sitemap.xml" target="_blank" rel="noreferrer" className="rounded-full border border-black/20 bg-white px-4 py-2 text-sm font-bold">View sitemap.xml</a></div>
+          <div className="mt-4 flex flex-wrap gap-2"><Button label="Manage blog" href="/admin/blog" variant="secondary" size="sm" /><Button label="View sitemap.xml" href="/sitemap.xml" target="_blank" rel="noreferrer" variant="secondary" size="sm" /></div>
         </div>
         {error && <div role="alert" className="mb-5 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</div>}
         {loading ? <div className="rounded-xl border border-black/10 bg-white p-8 text-sm text-black/55">Loading site settings…</div> : <form onSubmit={save} className="space-y-5">
@@ -69,7 +71,7 @@ export default function AdminSiteSettings() {
             <textarea name="llms_txt" value={form.llms_txt} onChange={update} rows={14} className={`${fieldClass} resize-y font-mono text-xs leading-relaxed`} />
           </section>
           <section className="rounded-xl border border-black/10 bg-white p-5 sm:p-7"><h2 className="text-lg font-black">Sitemap</h2><p className="mt-1 text-sm leading-relaxed text-black/55">Generated automatically from published, indexable pages. Use SEO Manager to include or exclude individual pages. Draft and noindex pages stay out.</p></section>
-          <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{saved && <FaCheck size={13} />}{saving ? 'Saving…' : saved ? 'Saved' : 'Save settings'}</button>
+          <Button type="submit" label={saving ? 'Saving…' : saved ? 'Saved' : 'Save settings'} icon={saved ? <FaCheck size={13} /> : undefined} variant="primary" size="lg" isDisabled={saving} isLoading={saving} />
         </form>}
       </div>
     </main>

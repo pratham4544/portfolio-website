@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { FaArrowLeft, FaCheck, FaSearch, FaShareAlt } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { Heading } from '@astryxdesign/core/Heading';
 import SeoAnalysis from '../../components/admin/SeoAnalysis';
 
 const EMPTY_FORM = {
@@ -15,7 +18,7 @@ const EMPTY_FORM = {
   include_in_sitemap: 'true',
 };
 
-const SITE_ORIGIN = 'https://www.prathameshshete.in';
+const SITE_ORIGIN = window.location.origin;
 
 const AdminSeo = () => {
   const [pages, setPages] = useState([]);
@@ -30,9 +33,9 @@ const AdminSeo = () => {
     fetch('/api/admin/seo')
       .then(async (response) => {
         if (response.status === 401 || response.status === 403) {
-          throw new Error('Sign in through Cloudflare Access, then reload this page.');
+          throw new Error('Your admin session has expired. Sign in again to continue.');
         }
-        if (!response.ok) throw new Error('Could not load SEO records. Check the D1 setup and migration.');
+        if (!response.ok) throw new Error('Could not load SEO records. Check the database setup and migrations.');
         return response.json();
       })
       .then((records) => {
@@ -90,22 +93,22 @@ const AdminSeo = () => {
       <title>SEO Manager | Prathamesh Shete</title>
       <meta name="robots" content="noindex, nofollow" />
     </Helmet>
-    <main className="min-h-screen bg-[#f5f5f4] pb-16 pt-28 text-black">
+    <main className="min-h-screen bg-paper pb-16 pt-28 text-black">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <Link to="/" className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-black/55 hover:text-black">
               <FaArrowLeft size={11} /> View portfolio
             </Link>
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl">SEO Manager<span className="text-black/30">.</span></h1>
+            <Heading level={1} className="text-3xl font-black tracking-tight sm:text-4xl">SEO Manager<span className="text-black/30">.</span></Heading>
             <p className="mt-2 text-sm text-black/55">Edit search and social metadata for published pages.</p>
           </div>
           <span className="rounded-full border border-black/15 bg-white px-3 py-1.5 text-xs font-semibold text-black/55">
             {pages.length} managed {pages.length === 1 ? 'page' : 'pages'}
           </span>
-          <Link to="/admin/blog" className="rounded-full border-2 border-black px-4 py-2 text-sm font-bold hover:bg-black hover:text-white">Manage blog</Link>
-          <Link to="/admin/settings" className="rounded-full border border-black/20 bg-white px-4 py-2 text-sm font-bold hover:bg-black/5">Site settings</Link>
-          <Link to="/admin/audits" className="rounded-full border border-black/20 bg-white px-4 py-2 text-sm font-bold hover:bg-black/5">Audits</Link>
+          <Button label="Manage blog" href="/admin/blog" variant="primary" size="sm" />
+          <Button label="Site settings" href="/admin/settings" variant="secondary" size="sm" />
+          <Button label="Audits" href="/admin/audits" variant="secondary" size="sm" />
         </div>
 
         {error && (
@@ -137,19 +140,22 @@ const AdminSeo = () => {
 
             {selectedPage && (
               <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-                <form onSubmit={save} className="rounded-xl border border-black/10 bg-white p-5 sm:p-7">
+                <Card padding={6}>
+                <form onSubmit={save} className="flex flex-col">
                   <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-black/10 pb-4">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-black/40">Editing</p>
                       <h2 className="mt-1 font-black">{selectedPath}</h2>
                     </div>
-                    <button
+                    <Button
                       type="submit"
-                      disabled={saving}
-                      className="flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-75 disabled:cursor-wait disabled:opacity-50"
-                    >
-                      {saved ? <FaCheck size={13} /> : null}{saving ? 'Saving…' : saved ? 'Saved' : 'Save changes'}
-                    </button>
+                      label={saving ? 'Saving…' : saved ? 'Saved' : 'Save changes'}
+                      variant="primary"
+                      size="md"
+                      icon={saved ? <FaCheck size={13} /> : undefined}
+                      isDisabled={saving}
+                      isLoading={saving}
+                    />
                   </div>
 
                   <div className="flex flex-col gap-5">
@@ -178,7 +184,7 @@ const AdminSeo = () => {
 
                     <label className="block">
                       <span className="mb-1.5 block text-sm font-bold">Social share image URL</span>
-                      <input type="url" name="image_url" value={form.image_url} onChange={updateField} className="w-full rounded-lg border border-black/20 px-3 py-2.5 text-sm outline-none focus:border-black" placeholder="https://www.prathameshshete.in/programmer.png" />
+                      <input type="url" name="image_url" value={form.image_url} onChange={updateField} className="w-full rounded-lg border border-black/20 px-3 py-2.5 text-sm outline-none focus:border-black" placeholder="https://www.prathameshshete.in/images/og/home.png" />
                     </label>
 
                     <div className="grid gap-5 sm:grid-cols-2">
@@ -208,6 +214,7 @@ const AdminSeo = () => {
                     />
                   </div>
                 </form>
+                </Card>
 
                 <aside className="flex flex-col gap-5">
                   <section className="rounded-xl border border-black/10 bg-white p-5">

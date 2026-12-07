@@ -1,109 +1,101 @@
 # Alchemist
 
-Alchemist is the portfolio and blog of Prathamesh Shete, live at [prathameshshete.in](https://www.prathameshshete.in). The site is a React single-page app, served by one Cloudflare Worker. The Worker also renders SEO metadata on the server, runs a password-protected admin CMS and schedules SEO audits.
+Alchemist is the portfolio and blog of Prathamesh Shete. It is a React site with a private admin CMS for blog publishing, SEO metadata, site settings, and audits.
 
-## How it fits together
+## EC2 deployment
 
-```
-React app (src/)  ──build──▶  build/  ──served by──▶  Cloudflare Worker (worker/)
-                                                        ├─ D1 database   (pages, blog posts, settings, audits)
-                                                        ├─ Queues        (background SEO audits)
-                                                        ├─ Browser Run   (renders pages for audits)
-                                                        └─ R2, optional  (blog image uploads)
-```
+The EC2 runtime serves the React build and runs the existing API logic in Node.js. SQLite replaces D1, local persistent storage replaces R2, password sessions replace Cloudflare Access, and Playwright replaces Browser Run. No Cloudflare services are needed to run the EC2 deployment.
 
-For every page request, the Worker injects the right title, meta tags and structured data, so search engines see full HTML. It also serves `/sitemap.xml`, `robots.txt`, `llms.txt` and the `/api/*` routes.
+### Requirements
 
-## Project structure
+- Ubuntu EC2 instance with Node.js 22, Nginx, and SQLite
+- A DNS `A` record for `www.prathameshshete.in` pointing to the instance
+- Inbound ports 80 and 443 open in the EC2 security group; keep port 8787 private
 
-```
-src/
-  App.js                  Routes; admin screens are lazy-loaded
-  index.css               Global styles and fonts
-  components/
-    layout/               Navbar, Footer
-    sections/             Homepage sections, from Hero to Follow
-      projects/           Featured and other project cards
-    ui/                   Shared pieces: BlurFade, SectionHeading, LiveDomain, Seo, icons
-    admin/                Admin sign-in gate and SEO analysis panel
-  pages/                  Public pages: Home, BlogList, BlogPost, Certificates, Social, NotFound
-    admin/                Admin pages: SEO, blog, site settings, audits
-  data/                   Portfolio content: profile, experience, projects, skills…
-worker/
-  index.js                Worker entry: request routing, cron trigger, queue consumer
-  admin-api.js            /api/admin/* routes
-  auth.js                 Password sessions, login rate limit, Cloudflare Access check
-  audits.js               SEO audit crawler and scoring
-  blog.js                 Blog post parsing and validation
-  render.js               Server-side meta tags, sitemap, 404
-  settings.js             Page SEO records, site settings, Google tag injection
-  http.js                 Response, escaping and URL helpers
-  config.js               Site constants and defaults
-migrations/               D1 schema, applied in order
-public/                   Static files: images, resume, certificates, robots.txt…
-```
-
-To edit portfolio content, change the files in `src/data/`. To feature a project in the dark "Featured projects" section, set `featured: true` on it in `src/data/projects.js`. If you add an `image` (a 1280×800 screenshot), the card shows it.
-
-## Run locally
+### Install and configure
 
 ```bash
-npm install
+git clone <repository-url> /opt/portfolio-website
+cd /opt/portfolio-website
+npm ci
+npx playwright install --with-deps chromium
+npm run build
 ```
 
-**Frontend only.** This mode has hot reload, but no admin or blog API:
+Create persistent storage and a service account:
 
 ```bash
-npm start            # http://localhost:3000
+sudo useradd --system --home /opt/portfolio-website --shell /usr/sbin/nologin portfolio
+sudo mkdir -p /var/lib/portfolio-website
+sudo chown -R portfolio:portfolio /opt/portfolio-website /var/lib/portfolio-website
 ```
 
-**Full site, including the Worker, admin and API:**
+Create `/etc/portfolio-website.env` using [.env.example](./.env.example) as a template. Set a unique, long `ADMIN_PASSWORD` and check `PUBLIC_ORIGIN`, `SITE_ORIGIN`, and the persistent database/media paths. Protect the file:
 
 ```bash
-cp .dev.vars.example .dev.vars    # set ADMIN_PASSWORD to a long private password
-npm run db:migrate:local          # once, and after adding migrations
-npm run preview                   # http://localhost:8787, admin at /admin
+sudo chown root:root /etc/portfolio-website.env
+sudo chmod 600 /etc/portfolio-website.env
 ```
 
-`npm run preview` builds the React app and serves it through the Worker. The local preview skips Cloudflare Access, but the admin password still applies.
-
-## Deploy
-
-The site deploys to Cloudflare Workers:
+For a new database, apply the schema and initial content:
 
 ```bash
-npm run deploy
+sudo -u portfolio env DATABASE_PATH=/var/lib/portfolio-website/portfolio.sqlite npm run db:migrate:ec2
 ```
 
-### First-time Cloudflare setup
+To move an existing Cloudflare D1 database, export it once from an environment with Wrangler access, copy the complete SQL export to EC2, and import it before applying newer migrations:
 
-1. Log in with `npx wrangler login`.
-2. Create the database with `npx wrangler d1 create portfolio-seo`, then put the returned ID in `database_id` in `wrangler.jsonc`.
-3. Create the audit queues:
-   ```bash
-   npx wrangler queues create portfolio-seo-audits
-   npx wrangler queues create portfolio-seo-audits-dlq
-   ```
-4. Apply the database schema with `npm run db:migrate:remote`.
-5. Set the admin password with `npx wrangler secret put ADMIN_PASSWORD`.
-6. **Optional: blog image uploads.** Enable R2 in the Cloudflare dashboard and run `npx wrangler r2 bucket create portfolio-blog-media`. Then add the `r2_buckets` binding `BLOG_MEDIA` to `wrangler.jsonc`. Without it, the rest of the site works, and only image uploads are disabled.
-7. **Admin access.** In Cloudflare Zero Trust, create a self-hosted Access application covering `/admin*` and `/api/admin*`, with an allow policy for your account. Then set `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` in `wrangler.jsonc`.
+```bash
+npx wrangler d1 export portfolio-seo --remote --output=portfolio-seo.sql
+# On EC2, from the project directory:
+npm run db:import:ec2 -- ./portfolio-seo.sql
+npm run db:migrate:ec2
+```
 
-Queues and Browser Run need the Workers Paid plan.
+The import command refuses to overwrite a database containing tables. Keep the export and a separate backup until the EC2 site and admin content have been checked.
 
-Until step 7 is done, admin requests are refused. Public pages still work. Never set `ENVIRONMENT` to `development` in production, because it turns off the Access check and the canonical-domain redirect.
+Install the included service and Nginx configuration:
 
-## Admin
+```bash
+sudo cp deploy/portfolio-website.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now portfolio-website
+sudo cp deploy/nginx-site.conf /etc/nginx/sites-available/portfolio-website
+sudo ln -s /etc/nginx/sites-available/portfolio-website /etc/nginx/sites-enabled/portfolio-website
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+The service listens only on `127.0.0.1:8787`. Configure HTTPS for the domain with your preferred certificate tool, such as Certbot, and make sure Nginx redirects HTTP to HTTPS.
+
+### Admin features and storage
 
 | Path | What it does |
 | --- | --- |
-| `/admin` | Edit the SEO title, description, canonical URL and sitemap inclusion of each page |
-| `/admin/blog` | Write, publish and redirect blog posts, with SEO fields and a featured image |
-| `/admin/settings` | Google tag or Tag Manager ID, Search Console verification, `robots.txt`, `llms.txt` |
-| `/admin/audits` | Run an SEO audit, or review the daily one (2:00 AM India time) |
+| `/admin` | Edit page SEO metadata |
+| `/admin/blog` | Create, edit, publish, and redirect blog posts; upload images |
+| `/admin/settings` | Manage Google tags, Search Console verification, `robots.txt`, and `llms.txt` |
+| `/admin/audits` | Run SEO audits and review the daily audit at 2:00 AM India time |
 
-Audits render up to 30 same-domain pages with Browser Run. They check metadata, headings, image alt text, internal links and not-found pages. They don't measure Core Web Vitals or search rankings.
+Admin data is stored in SQLite at `DATABASE_PATH`; uploaded blog images are stored under `MEDIA_DIRECTORY`. Back up both locations. The process should run as the `portfolio` user, and the admin password should only be sent over HTTPS.
 
-## Credits
+This admin manages blog and SEO/site settings. Homepage content such as projects, skills, and experience is still edited in `src/data/` and requires a new build to change.
 
-The visual design follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
+## Local development
+
+Frontend-only mode:
+
+```bash
+npm install
+npm start
+```
+
+To run the Node API and admin locally, build the frontend, set `ADMIN_PASSWORD`, configure local `DATABASE_PATH` and `MEDIA_DIRECTORY`, then run:
+
+```bash
+npm run db:migrate:ec2
+npm run build
+npm run start:ec2
+```
+
+The SQLite database and uploaded media are kept outside version control.

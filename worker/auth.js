@@ -42,6 +42,7 @@ export function sameOrigin(request) {
 }
 
 export async function requireAccess(request, env) {
+  if (env.AUTH_PROVIDER === 'ec2-password') return true;
   if (env.ENVIRONMENT === 'development') return true;
   if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD || env.ACCESS_AUD.startsWith('replace-')) return false;
   const token = request.headers.get('cf-access-jwt-assertion');

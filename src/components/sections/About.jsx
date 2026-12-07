@@ -1,4 +1,6 @@
 import BlurFade from '../ui/BlurFade';
+import { Heading } from '@astryxdesign/core/Heading';
+import { Text } from '@astryxdesign/core/Text';
 import { profile } from '../../data/profile';
 
 const EMPHASIZE = [
@@ -37,12 +39,12 @@ const About = () => {
         </BlurFade>
 
         <BlurFade delay={0.08}>
-          <h2 className="text-3xl font-medium tracking-[-0.02em] sm:text-4xl">About</h2>
+          <Heading level={2} className="text-3xl font-medium tracking-[-0.02em] sm:text-4xl">About</Heading>
           <div className="mt-8 flex max-w-2xl flex-col gap-5">
             {profile.bio.map((line, i) => (
-              <p key={i} className="text-lg leading-[1.6] text-chalk-2 sm:text-xl">
+              <Text key={i} as="p" type="large" color="secondary" className="text-lg leading-[1.6] text-chalk-2 sm:text-xl">
                 {emphasize(line)}
-              </p>
+              </Text>
             ))}
           </div>
         </BlurFade>

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.prathameshshete.in/</loc></url>
-  <url><loc>https://www.prathameshshete.in/blog</loc></url>
-  <url><loc>https://www.prathameshshete.in/blog/python-bulk-email-sender</loc></url>
-  <url><loc>https://www.prathameshshete.in/blog/multilingual-seo-nextjs</loc></url>
-  <url><loc>https://www.prathameshshete.in/blog/building-a-multi-phase-ai-interview-platform</loc></url>
-  <url><loc>https://www.prathameshshete.in/blog/measuring-rag-pipeline-quality-with-ragas</loc></url>
-  <url><loc>https://www.prathameshshete.in/certificates</loc></url>
-  <url><loc>https://www.prathameshshete.in/social</loc></url>
+  <url><loc>https://www.prathameshshete.in/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.prathameshshete.in/blog</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.prathameshshete.in/blog/why-clean-code-matters</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.prathameshshete.in/blog/python-bulk-email-sender</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.prathameshshete.in/blog/multilingual-seo-nextjs</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.prathameshshete.in/blog/building-a-multi-phase-ai-interview-platform</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.prathameshshete.in/blog/measuring-rag-pipeline-quality-with-ragas</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.prathameshshete.in/certificates</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.prathameshshete.in/social</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

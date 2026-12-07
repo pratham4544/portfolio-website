@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { FaArrowLeft, FaCheck, FaExclamationTriangle, FaPlay, FaSync } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { Button } from '@astryxdesign/core/Button';
+import { Heading } from '@astryxdesign/core/Heading';
 
 const prettyDate = (value) => value ? new Date(`${value.replace(' ', 'T')}Z`).toLocaleString() : '—';
 const severityStyle = {
@@ -20,8 +22,8 @@ export default function AdminAudits() {
 
   const loadAudits = useCallback(async () => {
     const response = await fetch('/api/admin/audits');
-    if (response.status === 401 || response.status === 403) throw new Error('Sign in through Cloudflare Access, then reload this page.');
-    if (!response.ok) throw new Error('Could not load audit history. Check the D1 migration.');
+    if (response.status === 401 || response.status === 403) throw new Error('Your admin session has expired. Sign in again to continue.');
+    if (!response.ok) throw new Error('Could not load audit history. Check the database migration.');
     setAudits(await response.json());
   }, []);
 
@@ -80,18 +82,18 @@ export default function AdminAudits() {
   const latest = audits[0];
   return <>
     <Helmet><title>SEO Audits | Prathamesh Shete</title><meta name="robots" content="noindex, nofollow" /></Helmet>
-    <main className="min-h-screen bg-[#f5f5f4] pb-16 pt-28 text-black">
+    <main className="min-h-screen bg-paper pb-16 pt-28 text-black">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <Link to="/admin" className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-black/55 hover:text-black"><FaArrowLeft size={11} /> SEO Manager</Link>
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl">SEO audits<span className="text-black/30">.</span></h1>
+            <Heading level={1} className="text-3xl font-black tracking-tight sm:text-4xl">SEO audits<span className="text-black/30">.</span></Heading>
             <p className="mt-2 max-w-2xl text-sm text-black/55">Track metadata issues and changes across managed pages. Scores are diagnostic guidance, not Google ranking scores.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link to="/admin/blog" className="rounded-full border border-black/20 bg-white px-4 py-2 text-sm font-bold">Blog</Link>
             <Link to="/admin/settings" className="rounded-full border border-black/20 bg-white px-4 py-2 text-sm font-bold">Settings</Link>
-            <button type="button" onClick={runAudit} disabled={running} className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><FaPlay size={11} />{running ? 'Starting…' : 'Run audit'}</button>
+            <Button type="button" label={running ? 'Starting…' : 'Run audit'} icon={<FaPlay size={11} />} onClick={runAudit} variant="primary" isDisabled={running} isLoading={running} />
           </div>
         </div>
 
@@ -123,7 +125,7 @@ export default function AdminAudits() {
                 <div className="flex items-center justify-between border-b border-black/10 p-5"><div><h2 className="font-black">Audit history</h2><p className="mt-1 text-xs text-black/45">Daily schedule: 2:00 AM India time</p></div><button type="button" onClick={refresh} aria-label="Refresh audits" className="rounded-full border border-black/15 p-2"><FaSync size={12} /></button></div>
                 <div className="divide-y divide-black/5">{audits.map((audit) => <button type="button" key={audit.id} onClick={() => openAudit(audit.id)} className="flex w-full items-center justify-between gap-4 p-4 text-left hover:bg-black/[0.025]"><span><span className="block text-xs font-bold">{prettyDate(audit.created_at)}</span><span className="mt-1 block text-[11px] text-black/45">{audit.trigger_source} · {audit.status} · {audit.total_pages} pages · {audit.summary?.pages_rendered ?? 0} rendered</span></span><span className="text-lg font-black">{audit.seo_score == null ? '—' : Math.round(audit.seo_score)}</span></button>)}{!audits.length && <p className="p-6 text-sm text-black/50">No audits yet.</p>}</div>
               </section>
-              <p className="px-1 text-xs leading-relaxed text-black/45">Cloudflare Browser Run renders up to 30 same-domain pages per audit to inspect headings, image alt attributes, internal links, and not-found screens. Browser rendering uses your Cloudflare Browser Run allowance. Scores are diagnostic guidance; this does not measure Core Web Vitals or Google rankings.</p>
+              <p className="px-1 text-xs leading-relaxed text-black/45">Playwright renders up to 30 same-domain pages per audit to inspect headings, image alt attributes, internal links, and not-found screens. Scores are diagnostic guidance; this does not measure Core Web Vitals or Google rankings.</p>
             </aside>
           </div>
         </>}

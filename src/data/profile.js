@@ -6,6 +6,6 @@ export const profile = {
     "Specialized in LLMs, RAG pipelines, and production AI using PyTorch, TensorFlow, and Hugging Face.",
     "Past work includes 'Chat with Krishna', an AI guidance platform based on the Bhagavad Gita, and 'Chat with Docs', a real-time tool for healthcare professionals."
   ],
-  status: "Open to full-time AI/ML engineering roles",
+  status: "Based in Pune · open to full-time AI/ML engineering roles",
   resumeUrl: "/resume.pdf"
 };

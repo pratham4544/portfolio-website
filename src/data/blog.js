@@ -1,13 +1,68 @@
 export const posts = [
   {
+    slug: "why-clean-code-matters",
+    title: "Why Clean Code Matters in Real Software Projects",
+    date: "2026-12-04",
+    excerpt: "Clean code is not about pleasing a style checker. It is about making software easier to understand, change, test, and operate as a team.",
+    tags: ["Clean Code", "Software Engineering", "Maintainability", "Testing"],
+    featured_image_url: "https://www.prathameshshete.in/images/blog/why-clean-code-matters.png",
+    featured_image_alt: "A clean code editor beside tangled lines of legacy code",
+    seo_title: "Why Clean Code Matters in Software Projects",
+    seo_description: "Learn why clean code improves maintainability, testing, collaboration, and delivery in real software projects.",
+    seo_image_url: "https://www.prathameshshete.in/images/blog/why-clean-code-matters.png",
+    seo_robots: "index, follow",
+    seo_keywords: "clean code, maintainable code, software engineering, code quality",
+    focus_keyphrase: "clean code",
+    status: "published",
+    content: `
+**Clean code** is code that a developer can understand quickly and change with confidence. It is not a collection of fashionable formatting rules or a demand to make every function tiny. The goal is to reduce the mental effort required to understand what the software does and how it behaves.
+
+That matters because most software development is maintenance. Developers spend a large part of their time reading existing code, diagnosing failures, and adding behavior to a system that is already in use. A feature that takes an hour to write may be difficult to ship if the surrounding code is confusing.
+
+## Clarity is a feature
+
+Good names communicate purpose. A function named \`calculateMonthlyInvoice\` tells a reader more than \`processData\`, and \`failedPayments\` is usually easier to understand than \`items2\`. Clarity comes from the domain vocabulary used by the team, not just from generic programming conventions.
+
+Small functions can also make intent clearer, but size alone is not the standard. A short function that hides an important decision is less useful than a longer function that presents the same decision plainly. The useful question is whether the code has one clear responsibility and whether the next developer can follow the flow without opening several unrelated definitions.
+
+## Avoid clever shortcuts
+
+Clever code often saves a few lines while transferring knowledge to the reader. Nested expressions, dense regular expressions, and unusual data transformations may work perfectly, but they create unnecessary work during review and debugging. A direct implementation may contain more lines and remain the better choice.
+
+This does not mean avoiding language features or abstractions. It means choosing the smallest abstraction that makes the behavior easier to explain. Useful abstractions hide repeated technical detail while exposing the operation that matters to the application.
+
+## Reduce the cost of change
+
+Clean code makes change boundaries visible. Configuration, user interface behavior, external integrations, and domain rules should not be mixed without a clear reason. When a requirement changes, the team should have a reasonable idea of which module owns that behavior.
+
+Duplication is not always the wrong default, either. Two pieces of code that look similar may represent different rules that will change independently. The most important target is accidental coupling: changing one unrelated part should not require edits across the rest of the program.
+
+## Tests protect readability
+
+Tests give a developer permission to improve code. A small test suite that describes important behavior is more useful than a large suite that only asserts implementation details. Tests should make a change fail when the expected behavior changes and remain quiet when an implementation detail is refactored safely.
+
+Good test names also help maintain the system. A name such as \`applies the annual discount only to eligible accounts\` explains the business rule in plain language. This documentation remains close to the code and can be run whenever the project changes.
+
+## Balance quality with delivery
+
+Clean code does not mean endlessly polishing a screen or rewriting every dependency. Teams need to consider deadlines, risk, reversibility, and the cost of existing debt. The best practice is to leave code more understandable than it was found and to improve the highest-cost areas before adding more complexity.
+
+Code review is often the best place to reinforce this balance. Reviewers can ask for clearer names, simpler control flow, and focused tests without demanding perfection. The result is a shared standard that is easier to maintain than a list of personal preferences.
+
+The real benefit of **clean code** is reduced uncertainty. It helps teams understand a system, test its behavior, and deliver changes without fearing the unknown. That value becomes visible as the project grows and the original authors are no longer the only people responsible for it.
+    `.trim()
+  },
+  {
     slug: "python-bulk-email-sender",
     title: "Building a Python Bulk Email Sender for Job Outreach",
     date: "2026-12-01",
     excerpt: "How a Python bulk email sender can turn contact CSVs into reviewed, personalized Gmail messages with secure profiles, send history, scheduling, and follow-ups.",
     tags: ["Python", "Streamlit", "Email Automation", "MongoDB"],
+    featured_image_url: "https://www.prathameshshete.in/images/blog/python-bulk-email-sender.png",
+    featured_image_alt: "Building a Python Bulk Email Sender for Job Outreach — article by Prathamesh Shete",
     seo_title: "Python Bulk Email Sender | Prathamesh Shete",
     seo_description: "How a Python bulk email sender turns contact CSVs into reviewed, personalized Gmail messages with secure profiles, send history, scheduling, and follow-ups.",
-    seo_image_url: "https://www.prathameshshete.in/programmer.png",
+    seo_image_url: "https://www.prathameshshete.in/images/blog/python-bulk-email-sender.png",
     seo_robots: "index, follow",
     seo_keywords: "Python bulk email sender, Streamlit, Gmail SMTP, email automation",
     focus_keyphrase: "Python bulk email sender",
@@ -46,9 +101,11 @@ The useful lesson from this project is to make automation inspectable. CSV valid
     date: "2026-12-01",
     excerpt: "A practical look at multilingual SEO in Next.js using locale routes, per-language metadata, canonical and hreflang alternates, static parameters, and a generated sitemap.",
     tags: ["Next.js", "Technical SEO", "Internationalization", "TypeScript"],
+    featured_image_url: "https://www.prathameshshete.in/images/blog/multilingual-seo-nextjs.png",
+    featured_image_alt: "Designing Multilingual SEO Pages with Next.js — article by Prathamesh Shete",
     seo_title: "Multilingual SEO in Next.js | Prathamesh Shete",
     seo_description: "A practical guide to multilingual SEO in Next.js with locale routes, localized metadata, canonical and hreflang alternates, static pages, and a sitemap.",
-    seo_image_url: "https://www.prathameshshete.in/programmer.png",
+    seo_image_url: "https://www.prathameshshete.in/images/blog/multilingual-seo-nextjs.png",
     seo_robots: "index, follow",
     seo_keywords: "multilingual SEO, Next.js App Router, hreflang, localized metadata",
     focus_keyphrase: "multilingual SEO",
@@ -87,9 +144,11 @@ The main takeaway is simple: treat every translation as a real page with its own
     date: "2026-06-15",
     excerpt: "How I structured an AI interview platform with separate voice, system design, and coding rounds, clear evaluation boundaries, and isolated deployments.",
     tags: ["AI", "FastAPI", "React", "System Design"],
+    featured_image_url: "https://www.prathameshshete.in/images/blog/building-a-multi-phase-ai-interview-platform.png",
+    featured_image_alt: "Building a Multi-Phase AI Interview Platform — article by Prathamesh Shete",
     seo_title: "AI Interview Platform: Multi-Phase Design",
     seo_description: "How I structured an AI interview platform with separate voice, system design, and coding rounds, clear evaluation boundaries, and isolated deployments.",
-    seo_image_url: "https://www.prathameshshete.in/programmer.png",
+    seo_image_url: "https://www.prathameshshete.in/images/blog/building-a-multi-phase-ai-interview-platform.png",
     seo_robots: "index, follow",
     seo_keywords: "AI interview platform, FastAPI, React, system design, interview workflow",
     focus_keyphrase: "AI interview platform",
@@ -128,9 +187,11 @@ The project reinforced a practical point: a multi-stage interview is a workflow 
     date: "2026-05-02",
     excerpt: "A practical look at RAG pipeline quality using RAGAS to examine faithfulness, answer relevance, retrieved context, and grounded output.",
     tags: ["RAG", "LangChain", "Evaluation"],
+    featured_image_url: "https://www.prathameshshete.in/images/blog/measuring-rag-pipeline-quality-with-ragas.png",
+    featured_image_alt: "Measuring RAG Pipeline Quality with RAGAS — article by Prathamesh Shete",
     seo_title: "RAG Pipeline Quality with RAGAS | Prathamesh Shete",
     seo_description: "A practical look at RAG pipeline quality using RAGAS to examine faithfulness, answer relevance, retrieved context, and grounded output.",
-    seo_image_url: "https://www.prathameshshete.in/programmer.png",
+    seo_image_url: "https://www.prathameshshete.in/images/blog/measuring-rag-pipeline-quality-with-ragas.png",
     seo_robots: "index, follow",
     seo_keywords: "RAG pipeline quality, RAGAS, retrieval augmented generation, LangChain evaluation",
     focus_keyphrase: "RAG pipeline quality",

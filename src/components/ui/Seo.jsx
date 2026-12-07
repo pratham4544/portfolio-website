@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 
-const SITE_URL = 'https://www.prathameshshete.in';
-const DEFAULT_IMAGE = `${SITE_URL}/programmer.png`;
+const SITE_URL = typeof window === 'undefined' ? 'https://www.prathameshshete.in' : window.location.origin;
+const DEFAULT_IMAGE = `${SITE_URL}/images/og/home.png`;
+const GENERATED_IMAGE = /\/images\/(og|blog)\/[a-z0-9-]+\.png$/;
+const expandRobots = (robots) => (robots === 'index, follow' ? 'index, follow, max-image-preview:large, max-snippet:-1' : robots);
 
 function setMeta(selector, attributes) {
   let element = document.head.querySelector(selector);
@@ -46,7 +48,7 @@ const Seo = ({ title, description, path = '/', image = DEFAULT_IMAGE }) => {
   useEffect(() => {
     document.title = pageTitle;
     setMeta('meta[name="description"]', { name: 'description', content: pageDescription });
-    setMeta('meta[name="robots"]', { name: 'robots', content: pageSeo?.robots || 'index, follow' });
+    setMeta('meta[name="robots"]', { name: 'robots', content: expandRobots(pageSeo?.robots || 'index, follow') });
     if (pageSeo?.keywords) setMeta('meta[name="keywords"]', { name: 'keywords', content: pageSeo.keywords });
     else document.head.querySelector('meta[name="keywords"]')?.remove();
     setCanonical(url);
@@ -56,7 +58,13 @@ const Seo = ({ title, description, path = '/', image = DEFAULT_IMAGE }) => {
     setMeta('meta[property="og:title"]', { property: 'og:title', content: pageTitle });
     setMeta('meta[property="og:description"]', { property: 'og:description', content: pageDescription });
     setMeta('meta[property="og:image"]', { property: 'og:image', content: pageImage });
-    setMeta('meta[property="og:image:alt"]', { property: 'og:image:alt', content: `${pageTitle} — Prathamesh Shete` });
+    setMeta('meta[property="og:image:alt"]', { property: 'og:image:alt', content: pageTitle });
+    if (GENERATED_IMAGE.test(pageImage)) {
+      setMeta('meta[property="og:image:width"]', { property: 'og:image:width', content: '1200' });
+      setMeta('meta[property="og:image:height"]', { property: 'og:image:height', content: '630' });
+    } else {
+      document.head.querySelectorAll('meta[property="og:image:width"], meta[property="og:image:height"]').forEach((node) => node.remove());
+    }
     setMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' });
     setMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: pageTitle });
     setMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: pageDescription });

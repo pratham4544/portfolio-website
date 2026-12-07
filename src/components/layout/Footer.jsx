@@ -1,6 +1,7 @@
 import { profile } from '../../data/profile';
 import { contact } from '../../data/contact';
 import { CONTACT_ICONS } from '../ui/icons';
+import { IconButton } from '@astryxdesign/core/IconButton';
 
 const Footer = () => {
   return (
@@ -14,16 +15,16 @@ const Footer = () => {
             .map((c) => {
               const Icon = CONTACT_ICONS[c.label];
               return (
-                <a
+                <IconButton
                   key={c.label}
                   href={c.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={c.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-chalk-3 transition-colors duration-150 hover:bg-night-raised hover:text-chalk"
-                >
-                  <Icon size={16} strokeWidth={1.5} />
-                </a>
+                  label={c.label}
+                  icon={<Icon size={16} strokeWidth={1.5} />}
+                  variant="ghost"
+                  className="text-chalk-3 hover:bg-night-raised hover:text-chalk"
+                />
               );
             })}
         </div>

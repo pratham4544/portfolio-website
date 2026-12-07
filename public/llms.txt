@@ -1,8 +1,15 @@
 # Prathamesh Shete — AI/ML Engineer
 
-> AI/ML Engineer and Full-Stack Developer based in Pune, India. Open to full-time AI/ML Engineering opportunities.
+> Experienced AI Engineer (AI/ML Engineer) based in Pune, Maharashtra, India, open to hire for full-time AI/ML engineering roles. Builds production LLM, RAG and AI agent systems.
 
 Prathamesh Shete builds practical AI products and production software. His work focuses on large language models, retrieval-augmented generation (RAG), AI evaluation, interview automation, and full-stack applications. He has a background in Electrical Engineering and works across Python, FastAPI, LangChain, React, Docker, and cloud infrastructure.
+
+## Experience
+- AI Engineer, The Strelema, Pune (Apr 2025 – present): social media pain-point dashboard and AI voice calling agent.
+- AI Engineer, Rupadi International, Pune (Mar 2025 – Apr 2025): AI calling agent and AI interview agent for L1/L2 rounds.
+- Jr Data Scientist, Bajaj Finserv via TeamLease, Pune (Aug 2024 – Dec 2024).
+- Data Research Analyst, Collegedunia, Pune (Mar 2023 – May 2024).
+- Data Analyst, PASM Farm (Jan 2022 – Feb 2023).
 
 ## Hiring and contact
 - Availability: Open to full-time AI/ML Engineering roles.

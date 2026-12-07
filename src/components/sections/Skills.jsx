@@ -1,7 +1,8 @@
 import { FiCpu, FiSearch, FiCode } from 'react-icons/fi';
+import { FaAws } from 'react-icons/fa';
 import {
   SiPython, SiJavascript, SiFastapi, SiReact, SiDocker,
-  SiAmazonwebservices, SiMongodb, SiGit, SiTensorflow, SiHuggingface, SiLangchain,
+  SiMongodb, SiGit, SiTensorflow, SiHuggingface, SiLangchain,
 } from 'react-icons/si';
 import BlurFade from '../ui/BlurFade';
 import SectionHeading from '../ui/SectionHeading';
@@ -18,7 +19,7 @@ const ICONS = {
   FastAPI: SiFastapi,
   React: SiReact,
   Docker: SiDocker,
-  AWS: SiAmazonwebservices,
+  AWS: FaAws,
   MongoDB: SiMongodb,
   Git: SiGit,
 };

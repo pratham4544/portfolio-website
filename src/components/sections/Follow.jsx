@@ -1,6 +1,8 @@
 import BlurFade from '../ui/BlurFade';
 import { SOCIAL_ICONS } from '../ui/icons';
 import { social, youtubeChannelId } from '../../data/social';
+import { Heading } from '@astryxdesign/core/Heading';
+import { IconButton } from '@astryxdesign/core/IconButton';
 
 const Follow = () => (
   <section id="follow" className="bg-paper pb-24">
@@ -8,23 +10,22 @@ const Follow = () => (
       <BlurFade>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="text-2xl font-medium tracking-[-0.02em] text-ink">Follow my work</h2>
+            <Heading level={2} className="text-2xl font-medium tracking-[-0.02em] text-ink">Follow my work</Heading>
             <p className="mt-2 text-base text-ink-2">Where I post, build and share in public</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {social.map((s) => {
               const Icon = SOCIAL_ICONS[s.label];
               return (
-                <a
+                <IconButton
                   key={s.label}
                   href={s.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 bg-paper-card text-ink-2 transition-colors duration-150 hover:bg-paper-raised hover:text-ink"
-                >
-                  {Icon && <Icon size={16} />}
-                </a>
+                  label={s.label}
+                  icon={Icon && <Icon size={16} />}
+                  variant="secondary"
+                />
               );
             })}
           </div>

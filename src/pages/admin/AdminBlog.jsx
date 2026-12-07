@@ -3,6 +3,8 @@ import { FaArrowLeft, FaCheck, FaImage, FaPlus, FaTrash } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
 import ReactMarkdown from 'react-markdown';
 import { Link } from 'react-router-dom';
+import { Button } from '@astryxdesign/core/Button';
+import { Heading } from '@astryxdesign/core/Heading';
 import SeoAnalysis from '../../components/admin/SeoAnalysis';
 
 const today = () => {
@@ -15,7 +17,7 @@ const makeSlug = (value) => value.toLowerCase().trim()
   .replace(/^-|-$/g, '');
 
 const makeSeoTitle = (value) => `${value.slice(0, 40).trim()} | Prathamesh Shete`;
-const DEFAULT_SOCIAL_IMAGE = 'https://www.prathameshshete.in/programmer.png';
+const DEFAULT_SOCIAL_IMAGE = `${window.location.origin}/images/og/blog.png`;
 
 const emptyPost = () => ({
   slug: '', title: '', date: today(), excerpt: '', tags: [], content: '', status: 'draft',
@@ -44,7 +46,7 @@ const AdminBlog = () => {
         if (response.status === 401 || response.status === 403) {
           throw new Error('Your admin session has expired. Sign in again to continue.');
         }
-        if (!response.ok) throw new Error('Could not load blog posts. Check the D1 setup and migration.');
+        if (!response.ok) throw new Error('Could not load blog posts. Check the database setup and migrations.');
         return response.json();
       })
       .then((records) => {
@@ -193,14 +195,14 @@ const AdminBlog = () => {
         <title>Blog Manager | Prathamesh Shete</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <main className="min-h-screen bg-[#f5f5f4] pb-16 pt-28 text-black">
+      <main className="min-h-screen bg-paper pb-16 pt-28 text-black">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <Link to="/admin" className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-black/55 hover:text-black">
                 <FaArrowLeft size={11} /> SEO Manager
               </Link>
-              <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Blog Manager<span className="text-black/30">.</span></h1>
+              <Heading level={1} className="text-3xl font-black tracking-tight sm:text-4xl">Blog Manager<span className="text-black/30">.</span></Heading>
               <p className="mt-2 text-sm text-black/55">Write, edit, publish posts, and check on-page SEO as you work.</p>
             </div>
             <div className="flex items-center gap-3">
@@ -208,9 +210,7 @@ const AdminBlog = () => {
               <span className="rounded-full border border-black/15 bg-white px-3 py-1.5 text-xs font-semibold text-black/55">
                 {posts.filter((post) => post.status === 'published').length} published · {posts.filter((post) => post.status === 'draft').length} drafts
               </span>
-              <button type="button" onClick={startNewPost} className="flex items-center gap-2 rounded-full bg-black px-4 py-2.5 text-sm font-bold text-white hover:opacity-75">
-                <FaPlus size={12} /> New post
-              </button>
+              <Button type="button" label="New post" icon={<FaPlus size={12} />} onClick={startNewPost} variant="primary" />
             </div>
           </div>
 
@@ -245,9 +245,7 @@ const AdminBlog = () => {
                     <div className="flex items-center gap-2">
                       {!isNew && <a href={`/blog/${selectedSlug}`} target="_blank" rel="noreferrer" className="rounded-full border border-black/20 px-4 py-2 text-sm font-semibold hover:bg-black/5">View post</a>}
                       {!isNew && <button type="button" onClick={deletePost} disabled={deleting} aria-label="Delete post" className="flex h-10 w-10 items-center justify-center rounded-full border border-red-200 text-red-600 hover:bg-red-50 disabled:opacity-50"><FaTrash size={13} /></button>}
-                      <button type="submit" disabled={saving} className="flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-bold text-white hover:opacity-75 disabled:opacity-50">
-                        {saved && <FaCheck size={13} />}{saving ? 'Saving…' : saved ? 'Saved' : 'Save post'}
-                      </button>
+                      <Button type="submit" label={saving ? 'Saving…' : saved ? 'Saved' : 'Save post'} icon={saved ? <FaCheck size={13} /> : undefined} variant="primary" isDisabled={saving} isLoading={saving} />
                     </div>
                   </div>
 

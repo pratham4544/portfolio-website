@@ -2,7 +2,26 @@
 
 import { BLOG_IMAGE, SITE_ORIGIN } from './config.js';
 import { canonicalUrlIsSelf, escapeHtml, escapeXml } from './http.js';
+import { crawlableContent } from './seo-content.js';
 import { findPage, getSettings, injectGoogle } from './settings.js';
+
+async function injectCrawlableContent(html, env, pathname) {
+  if (pathname.startsWith('/admin')) return html;
+  try {
+    const content = await crawlableContent(env, pathname);
+    return content ? html.replace('<div id="root"></div>', `<div id="root">${content}</div>`) : html;
+  } catch (error) {
+    console.error('Could not build crawlable page content', error);
+    return html;
+  }
+}
+
+// Generated share images are 1200x630; drop the size hints for any other image.
+function imageSizeTags(html, image) {
+  const generated = /\/images\/(og|blog)\/[a-z0-9-]+\.png$/.test(image);
+  if (generated) return html;
+  return html.replace(/<meta\s+property="og:image:(width|height)"[^>]*>\s*/gi, '');
+}
 
 function metaTag(html, pattern, replacement) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html.replace('</head>', `${replacement}\n</head>`);
@@ -57,11 +76,16 @@ export async function renderPage(request, env, url) {
     if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/blog/')) {
       fallbackHtml = metaTag(fallbackHtml, /<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, nofollow" />');
     } else {
+      const canonical = escapeHtml(`${SITE_ORIGIN}${url.pathname === '/' ? '/' : url.pathname}`);
+      let publicHtml = metaTag(html, /<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`);
+      publicHtml = metaTag(publicHtml, /<meta\s+property="og:url"[^>]*>/i, `<meta property="og:url" content="${canonical}" />`);
+      publicHtml = await injectCrawlableContent(publicHtml, env, url.pathname);
       const headers = new Headers(response.headers);
       headers.delete('content-length');
       headers.delete('content-encoding');
       headers.delete('etag');
-      return new Response(injectGoogle(html, settings), { status: response.status, headers });
+      headers.set('cache-control', 'no-cache');
+      return new Response(injectGoogle(publicHtml, settings), { status: response.status, headers });
     }
     const headers = new Headers(response.headers);
     headers.delete('content-length');
@@ -79,7 +103,7 @@ export async function renderPage(request, env, url) {
   const image = escapeHtml(page.image_url || BLOG_IMAGE);
   const robots = url.pathname === '/admin' || url.pathname.startsWith('/admin/')
     ? 'noindex, nofollow'
-    : escapeHtml(page.robots);
+    : escapeHtml(page.robots === 'index, follow' ? 'index, follow, max-image-preview:large, max-snippet:-1' : page.robots);
   const keywords = escapeHtml(page.keywords);
   html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
   html = metaTag(html, /<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${description}" />`);
@@ -92,6 +116,8 @@ export async function renderPage(request, env, url) {
   html = metaTag(html, /<meta\s+property="og:description"[^>]*>/i, `<meta property="og:description" content="${description}" />`);
   html = metaTag(html, /<meta\s+property="og:url"[^>]*>/i, `<meta property="og:url" content="${canonical}" />`);
   html = metaTag(html, /<meta\s+property="og:image"[^>]*>/i, `<meta property="og:image" content="${image}" />`);
+  html = metaTag(html, /<meta\s+property="og:image:alt"[^>]*>/i, `<meta property="og:image:alt" content="${title}" />`);
+  html = imageSizeTags(html, page.image_url || BLOG_IMAGE);
   html = metaTag(html, /<meta\s+name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${title}" />`);
   html = metaTag(html, /<meta\s+name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${description}" />`);
   html = metaTag(html, /<meta\s+name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${image}" />`);
@@ -111,12 +137,24 @@ export async function renderPage(request, env, url) {
         image: post.featured_image_url ? [post.featured_image_url] : (page.image_url ? [page.image_url] : undefined),
         datePublished: post.date,
         dateModified: post.updated_at || post.date,
-        author: { '@type': 'Person', name: 'Prathamesh Shete', url: SITE_ORIGIN },
+        author: { '@type': 'Person', '@id': `${SITE_ORIGIN}/#person`, name: 'Prathamesh Shete', url: `${SITE_ORIGIN}/`, jobTitle: 'AI Engineer' },
+        publisher: { '@id': `${SITE_ORIGIN}/#person` },
+        inLanguage: 'en-IN',
         mainEntityOfPage: { '@type': 'WebPage', '@id': page.canonical_url },
       }).replace(/</g, '\\u003c');
-      html = html.replace('</head>', `<script type="application/ld+json">${schema}</script>\n</head>`);
+      const breadcrumbs = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_ORIGIN}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: page.canonical_url },
+        ],
+      }).replace(/</g, '\\u003c');
+      html = html.replace('</head>', `<script type="application/ld+json">${schema}</script>\n<script type="application/ld+json">${breadcrumbs}</script>\n</head>`);
     }
   }
+  html = await injectCrawlableContent(html, env, url.pathname);
   if (!url.pathname.startsWith('/admin')) html = injectGoogle(html, settings);
   const headers = new Headers(response.headers);
   headers.delete('content-length');

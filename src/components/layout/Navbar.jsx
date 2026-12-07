@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import { Button } from '@astryxdesign/core/Button';
+import { IconButton } from '@astryxdesign/core/IconButton';
+import { Link as DesignLink } from '@astryxdesign/core/Link';
 import { profile } from '../../data/profile';
 
 const SECTION_ITEMS = [
@@ -68,45 +71,60 @@ const Navbar = () => {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center gap-2 text-ink">
+        <RouterLink to="/" className="flex items-center gap-2 text-ink">
           <span className="flex h-7 w-7 items-center justify-center rounded-md border border-ink/20 font-mono text-xs">
             PS
           </span>
           <span className="hidden text-base font-medium sm:inline">{profile.name}</span>
-        </Link>
+        </RouterLink>
 
         <div className="hidden items-center gap-6 md:flex">
-          {SECTION_ITEMS.map((item) => (
-            <button key={item.href} onClick={() => goToSection(item.href)} className={linkClass}>
+          {onHome && SECTION_ITEMS.map((item) => (
+            <Button
+              key={item.href}
+              label={item.label}
+              variant="ghost"
+              size="sm"
+              onClick={() => goToSection(item.href)}
+              className={linkClass}
+            >
               {item.label}
-              {onHome && active === item.href && <Underline />}
-            </button>
+              {active === item.href && <Underline />}
+            </Button>
           ))}
           {ROUTE_ITEMS.map((item) => (
-            <Link key={item.path} to={item.path} className={linkClass}>
+            <DesignLink
+              key={item.path}
+              href={item.path}
+              className={linkClass}
+              aria-current={location.pathname.startsWith(item.path) ? 'page' : undefined}
+            >
               {item.label}
               {location.pathname.startsWith(item.path) && <Underline />}
-            </Link>
+            </DesignLink>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
-          <a
+          <Button
+            label="Resume"
             href={profile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center gap-1.5 rounded-lg border border-ink/15 bg-paper-card px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-paper-raised sm:flex"
-          >
-            Resume <FiArrowUpRight size={16} strokeWidth={1.5} />
-          </a>
-          <button
+            variant="secondary"
+            size="sm"
+            endContent={<FiArrowUpRight size={16} strokeWidth={1.5} />}
+            className="hidden sm:inline-flex"
+          />
+          <IconButton
+            label={menuOpen ? 'Close menu' : 'Open menu'}
+            icon={menuOpen ? <FiX size={18} strokeWidth={1.5} /> : <FiMenu size={18} strokeWidth={1.5} />}
+            variant="secondary"
+            size="sm"
             onClick={() => setMenuOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink/15 text-ink md:hidden"
-            aria-label="Toggle menu"
+            className="md:hidden"
             aria-expanded={menuOpen}
-          >
-            {menuOpen ? <FiX size={18} strokeWidth={1.5} /> : <FiMenu size={18} strokeWidth={1.5} />}
-          </button>
+          />
         </div>
       </nav>
 
@@ -120,33 +138,36 @@ const Navbar = () => {
             className="border-t border-ink/10 bg-paper md:hidden"
           >
             <div className="flex flex-col px-6 py-3">
-              {SECTION_ITEMS.map((item) => (
-                <button
+              {onHome && SECTION_ITEMS.map((item) => (
+                <Button
                   key={item.href}
+                  label={item.label}
+                  variant="ghost"
+                  size="md"
                   onClick={() => goToSection(item.href)}
-                  className="h-11 text-left text-base text-ink"
-                >
-                  {item.label}
-                </button>
+                  className="h-11 justify-start text-left text-base text-ink"
+                />
               ))}
               {ROUTE_ITEMS.map((item) => (
-                <Link
+                <DesignLink
                   key={item.path}
-                  to={item.path}
+                  href={item.path}
                   onClick={() => setMenuOpen(false)}
                   className="flex h-11 items-center text-base text-ink"
                 >
                   {item.label}
-                </Link>
+                </DesignLink>
               ))}
-              <a
+              <Button
+                label="Resume"
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 items-center gap-1.5 text-base text-ink"
-              >
-                Resume <FiArrowUpRight size={16} strokeWidth={1.5} />
-              </a>
+                variant="ghost"
+                size="md"
+                endContent={<FiArrowUpRight size={16} strokeWidth={1.5} />}
+                className="h-11 justify-start text-base text-ink"
+              />
             </div>
           </motion.div>
         )}

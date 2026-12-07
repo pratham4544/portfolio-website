@@ -1,6 +1,7 @@
 import { experience } from '../../data/experience';
 import BlurFade from '../ui/BlurFade';
 import SectionHeading from '../ui/SectionHeading';
+import { Heading } from '@astryxdesign/core/Heading';
 
 // A dated log, like a notebook: dates in a mono column, roles beside them.
 const Experience = () => {
@@ -20,7 +21,7 @@ const Experience = () => {
                   {job.start} – {job.end}
                 </p>
                 <div>
-                  <h3 className="text-lg font-medium text-ink">{job.title}</h3>
+                  <Heading level={3} className="text-lg font-medium text-ink">{job.title}</Heading>
                   <p className="mt-1 text-sm text-ink-2">
                     {job.company} · {job.location}
                   </p>

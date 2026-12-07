@@ -1,0 +1,20 @@
+[Unit]
+Description=Portfolio website and admin CMS
+After=network.target
+
+[Service]
+Type=simple
+User=portfolio
+Group=portfolio
+WorkingDirectory=/opt/portfolio-website
+EnvironmentFile=/etc/portfolio-website.env
+ExecStart=/usr/bin/node server/index.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/portfolio-website
+
+[Install]
+WantedBy=multi-user.target
